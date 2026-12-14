@@ -1,10 +1,10 @@
 # Surgical Face-Crop Masked RSI for Multi-Character Ensembles
 
-**Live Research Demo & Progression Video (6-Char):** https://farazshaikh.github.io/surgical-masked-rsi/  
-**12-Character Scaling & 2×6 Spatial Placement Ablation:** https://farazshaikh.github.io/surgical-masked-rsi/ablation_12char.html  
+**Unified Live Research Demo (6-Char + 12-Char Ablations & Extended Video):** https://farazshaikh.github.io/surgical-masked-rsi/  
+**Standalone 12-Character Scaling Ablation:** https://farazshaikh.github.io/surgical-masked-rsi/ablation_12char.html  
 **Research Paper (PDF, 6 pp.):** https://farazshaikh.github.io/surgical-masked-rsi/rsi_demo/surgical_masked_rsi_paper.pdf  
 **Research Paper (HTML):** https://farazshaikh.github.io/surgical-masked-rsi/rsi_demo/paper.html  
-**1080p Progression Video (MP4):** https://farazshaikh.github.io/surgical-masked-rsi/rsi_demo/rsi_progression.mp4
+**1080p Progression Video (6-Char + 12-Char, 61.7s MP4):** https://farazshaikh.github.io/surgical-masked-rsi/rsi_demo/rsi_progression.mp4
 
 ## Key Results (`vanalysis` FaceNet 512-D Monotonic Gate)
 

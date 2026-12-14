@@ -393,13 +393,106 @@
     gap: 10px;
   }
 
+  /* Part II Unified Section Styles */
+  .part-divider {
+    border-top: 3px solid var(--rule-strong);
+    padding-top: 26px;
+    margin-top: 56px;
+    margin-bottom: 24px;
+  }
+  .kpi-strip-6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--surface);
+    margin-bottom: 24px;
+  }
+  .finding {
+    background: var(--surface);
+    border-left: 3px solid var(--rule-strong);
+    border-top: 1px solid var(--rule);
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    padding: 14px 18px;
+    margin-bottom: 28px;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .finding strong { color: var(--ink); }
+  .row-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin: 14px 0 8px;
+  }
+  .cast-slot-tag {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-3);
+    float: right;
+  }
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    overflow-x: auto;
+  }
+  table.tele {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.tele th, table.tele td {
+    padding: 9px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    white-space: nowrap;
+  }
+  table.tele th {
+    background: var(--surface-tint);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  table.tele td.num, table.tele th.num {
+    text-align: right;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  table.tele tr:last-child td { border-bottom: none; }
+  table.tele tr.repaired { background: #fbfaf6; }
+  .crop-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .crop-foot {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--surface-tint);
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 11px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   @media (max-width: 1100px) {
     .cast-grid { grid-template-columns: repeat(3, 1fr); }
     .crop-grid { grid-template-columns: repeat(2, 1fr); }
     .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .kpi-strip-6 { grid-template-columns: repeat(3, 1fr); }
   }
   @media (max-width: 720px) {
-    .cast-grid, .crop-grid, .pair { grid-template-columns: 1fr; }
+    .cast-grid, .crop-grid, .crop-grid-2, .pair { grid-template-columns: 1fr; }
+    .kpi-strip-6 { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
@@ -415,7 +508,7 @@
       </p>
     </div>
     <div class="actions">
-      <a class="btn" href="ablation_12char.html">12-Char Scaling Ablation (12/12)</a>
+      <a class="btn" href="#ablation-12char">Jump to Part II: 12-Char Ablation (12/12)</a>
       <a class="btn btn-secondary" href="rsi_demo/surgical_masked_rsi_paper.pdf" target="_blank">Download Research PDF (6 pp.)</a>
       <a class="btn btn-secondary" href="rsi_demo/rsi_progression.mp4" download>Download Video (MP4)</a>
       <a class="btn btn-secondary" href="rsi_demo/paper.html" target="_blank">Read Paper (HTML)</a>
@@ -452,14 +545,14 @@
 
   <!-- SECTION 1: RSI PROGRESSION VIDEO -->
   <section>
-    <h2>1. RSI Progression Video (6-Portrait Top Strip &middot; Image &rarr; Embedding Score &rarr; Image)</h2>
+    <h2>1. Full RSI Progression Video (Part I: 6-Char &rarr; Part II: 12-Char 2&times;6 Ablation)</h2>
     <p class="sec-note">
-      1080p 30fps editorial walkthrough across all 5 iterations: all 6 canonical reference portraits with live FaceNet 512-D score bars across the top, cycling through clean generated frame &rarr; embedding score overlay &rarr; clean verified frame per iteration, ending with a Before/After split-wipe.
+      1080p 30fps editorial walkthrough covering both ablations in sequence: <strong>Part I (0:00&ndash;0:35)</strong> cycles through all 5 iterations of the 6-character ensemble with a 6-portrait live score strip and Before/After split-wipe; <strong>Part II (0:35&ndash;1:01)</strong> introduces 6 new orthogonal characters (12 total in a 2&times;6 standing/seated strip) and walks through <code>Iter 0 &rarr; Iter 1 &rarr; Iter 2</code> with a final back-row Surgical RSI split-wipe.
     </p>
     <div class="video-card">
       <video controls playsinline preload="metadata" src="rsi_demo/rsi_progression.mp4"></video>
       <div class="video-meta">
-        <span>1920&times;1080 &middot; 30 fps &middot; H.264 Main L4.0 &middot; 35.0s &middot; 4.3 MB</span>
+        <span>1920&times;1080 &middot; 30 fps &middot; H.264 Main L4.0 &middot; 61.7s &middot; 6.8 MB (Part I: 6-Char + Part II: 12-Char)</span>
         <a href="rsi_demo/rsi_progression.mp4" target="_blank">Open direct MP4</a>
       </div>
     </div>
@@ -716,9 +809,308 @@
     </div>
   </section>
 
+  <!-- ====================================================================== -->
+  <!-- PART II: 12-CHARACTER SCALING & 2x6 SPATIAL PLACEMENT ABLATION         -->
+  <!-- ====================================================================== -->
+  <div id="ablation-12char" class="part-divider">
+    <div class="kicker">Part II &middot; Scaling &amp; 2&times;6 Spatial Placement Ablation (N = 6 &rarr; 12)</div>
+    <h1>12-Character Orthogonal Ensemble &amp; Exact 2&times;6 Slot Placement</h1>
+    <p class="subtitle">
+      Doubling the cast to 12 orthogonal characters (<code>0.045</code> mean off-diagonal FaceNet 512-D cosine) tests whether multi-reference diffusion preserves exact 2&times;6 spatial placement and whether Surgical Face-Crop Masked RSI eliminates back-row identity attenuation with strictly zero collateral drift.
+    </p>
+  </div>
+
+  <div class="kpi-strip-6">
+    <div class="kpi">
+      <div class="kpi-label">Exact 2&times;6 Slot Hits</div>
+      <div class="kpi-value">12 / 12</div>
+      <div class="kpi-delta">0 swaps &middot; 0.00 err</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Verified Pass (&ge; 0.60)</div>
+      <div class="kpi-value">8/12 &rarr; 12/12</div>
+      <div class="kpi-delta">100% green lock</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">12-Char Composite RSI</div>
+      <div class="kpi-value">69.60 &rarr; 79.27</div>
+      <div class="kpi-delta">+9.67 points</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Mean FaceNet 512-D</div>
+      <div class="kpi-value">0.699 &rarr; 0.784</div>
+      <div class="kpi-delta">+0.085 cosine</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Worst-Case ID Floor</div>
+      <div class="kpi-value">0.540 &rarr; 0.715</div>
+      <div class="kpi-delta">+0.175 floor lift</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Collateral Drift</div>
+      <div class="kpi-value">0.000</div>
+      <div class="kpi-delta">4 repairs &middot; 33.8s</div>
+    </div>
+  </div>
+
+  <div class="finding">
+    <strong>Key Scaling Finding:</strong> Scaling from <code>N = 6</code> to <code>N = 12</code> orthogonal references preserves <strong>100% (12/12) exact 2&times;6 spatial placement</strong> across both rows (zero row errors, zero left-to-right swaps), but induces <strong>back-row identity attenuation</strong> (4 standing faces drop to <code>0.540&ndash;0.580</code> while all 6 seated front-row faces stay at <code>0.729&ndash;0.828</code>). Four localized <code>2.5&times;</code> Surgical Face-Crop Masked RSI passes with LAB mid-ring tone matching and cosine-feathered blending restore all four back-row faces to <code>0.742&ndash;0.920</code> in 33.8s with <strong>strictly <code>0.000</code> collateral drift</strong> on the remaining 11 faces.
+  </div>
+
+  <section>
+    <h2>5. 12-Character Orthogonal Cast &amp; Target 2&times;6 Spatial Grid</h2>
+    <p class="sec-note">
+      Six new orthogonal characters (Back Row <code>B1&ndash;B6</code>, standing) paired with the original six sitcom cast (Front Row <code>F1&ndash;F6</code>, seated). Mean 12&times;12 off-diagonal FaceNet cosine is <code>0.045</code>.
+    </p>
+
+    <div class="row-label">Back Row (Standing) &mdash; 6 New Orthogonal Characters (B1 &ndash; B6)</div>
+    <div class="cast-grid">
+      <div class="cast-card">
+        <img src="rsi_12char/cast/f10_viktor.png" alt="Viktor canonical portrait" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">B1</span>Viktor</div>
+        <div class="cast-traits">Silver-haired older gentleman &middot; Full grey beard &middot; Charcoal herringbone coat &amp; black turtleneck</div>
+        <div class="cast-score"><span>0.805 &rarr;</span><b>0.805</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="rsi_12char/cast/f7_nadia.png" alt="Nadia canonical portrait" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">B2</span>Nadia</div>
+        <div class="cast-traits">Platinum-silver asymmetrical bob &middot; Bold dark brows &middot; Emerald silk shirt &amp; red lip</div>
+        <div class="cast-score"><span>0.580 &rarr;</span><b>0.742</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="rsi_12char/cast/f8_marcus.png" alt="Marcus canonical portrait" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">B3</span>Marcus</div>
+        <div class="cast-traits">Black &middot; Shaved head &middot; Dark-rimmed glasses &middot; Trimmed beard &middot; Camel knit cardigan</div>
+        <div class="cast-score"><span>0.715 &rarr;</span><b>0.715</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="rsi_12char/cast/f11_priya.png" alt="Priya canonical portrait" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">B4</span>Priya</div>
+        <div class="cast-traits">South Asian &middot; Pulled-back dark hair &middot; Warm saffron-orange silk blouse &middot; Pearl studs</div>
+        <div class="cast-score"><span>0.560 &rarr;</span><b>0.920</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="rsi_12char/cast/f12_diego.png" alt="Diego canonical portrait" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">B5</span>Diego</div>
+        <div class="cast-traits">Short tapered Afro curls &middot; Clean-shaven bright smile &middot; Cream varsity jacket</div>
+        <div class="cast-score"><span>0.540 &rarr;</span><b>0.833</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="rsi_12char/cast/f9_hana.png" alt="Hana canonical portrait" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">B6</span>Hana</div>
+        <div class="cast-traits">East Asian &middot; Sleek jet-black bob with blunt bangs &middot; Lavender ribbed turtleneck</div>
+        <div class="cast-score"><span>0.557 &rarr;</span><b>0.761</b></div>
+      </div>
+    </div>
+
+    <div class="row-label">Front Row (Seated) &mdash; Original 6 Sitcom Characters (F1 &ndash; F6, 0.000 Drift)</div>
+    <div class="cast-grid">
+      <div class="cast-card">
+        <img src="sitcom_cast/f1_riya.png" alt="Riya" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">F1</span>Riya</div>
+        <div class="cast-traits">Indian &middot; Dark-chocolate curls &middot; Forest-green corduroy</div>
+        <div class="cast-score"><span>Locked:</span><b>0.763</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f2_chloe.png" alt="Chloe" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">F2</span>Chloe</div>
+        <div class="cast-traits">Copper-red waves &middot; Gold round glasses &middot; Mustard knit</div>
+        <div class="cast-score"><span>Locked:</span><b>0.729</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f3_zara.png" alt="Zara" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">F3</span>Zara</div>
+        <div class="cast-traits">Deep espresso skin &middot; Micro-braids &middot; Burgundy blazer</div>
+        <div class="cast-score"><span>Locked:</span><b>0.828</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f4_mateo.png" alt="Mateo" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">F4</span>Mateo</div>
+        <div class="cast-traits">Latino &middot; Thick dark waves &middot; Terracotta linen shirt</div>
+        <div class="cast-score"><span>Locked:</span><b>0.755</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f5_sam.png" alt="Sam" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">F5</span>Sam</div>
+        <div class="cast-traits">East Asian &middot; Jet-black two-block &middot; Cobalt bomber</div>
+        <div class="cast-score"><span>Locked:</span><b>0.789</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f6_liam.png" alt="Liam" loading="lazy" />
+        <div class="cast-name"><span class="cast-slot-tag">F6</span>Liam</div>
+        <div class="cast-traits">Golden-blonde hair &middot; Full beard &middot; Vintage indigo denim</div>
+        <div class="cast-score"><span>Locked:</span><b>0.772</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Final Verified 12-Character Master (Iter 2 &mdash; Surgical Masked RSI)</h2>
+    <p class="sec-note">
+      <code>1792&times;1024</code> final ensemble after 4 localized back-row repairs. All 12 faces occupy their exact 2&times;6 target slot with FaceNet 512-D cosine &ge; <code>0.715</code> and 12-way swap margin &ge; <code>+0.397</code>.
+    </p>
+    <div class="pair">
+      <div>
+        <div class="fig-lbl">Clean Master &mdash; Iter 2 (Surgical Masked RSI)</div>
+        <img src="rsi_12char/iter_2_12char_surgical_rsi.png" alt="Iter 2 12-char clean master" loading="lazy" />
+      </div>
+      <div>
+        <div class="fig-lbl">vanalysis FaceNet 512-D Overlay &mdash; 12/12 Exact &amp; Green</div>
+        <img src="rsi_12char/iter_2_12char_annot.png" alt="Iter 2 12-char annotated overlay" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>7. 12-Char Back-Row Surgical Crop Audit (4 Repairs, 0.000 Collateral Drift)</h2>
+    <p class="sec-note">
+      Each attenuated back-row subject (&lt; <code>0.60</code> in Iter 1) was cropped at <code>2.5&times;</code>, restored at <code>768&times;768</code> with 2 references, LAB mid-ring luminance/tone matched, and blended via a smooth cosine-feathered elliptical mask.
+    </p>
+    <div class="crop-grid-2">
+      <div class="crop-card">
+        <div class="crop-hdr"><strong>Step 1 &middot; B5 Diego</strong><span class="crop-gain">+0.293 cos</span></div>
+        <div class="crop-trio">
+          <div><img src="rsi_12char/cast/f12_diego.png" alt="Diego Ref" loading="lazy" /><span>Ref</span></div>
+          <div><img src="rsi_12char/crop_diego_in.png" alt="Diego Base" loading="lazy" /><span>Iter 1 (0.540)</span></div>
+          <div><img src="rsi_12char/crop_diego_out.png" alt="Diego RSI" loading="lazy" /><span>Iter 2 (0.833)</span></div>
+        </div>
+        <div class="crop-foot"><span>Seed 4200 (1st try, 6.9s)</span><span>Collateral Drift: 0.000</span><span>Pass: 9/12 &middot; RSI 70.99</span></div>
+      </div>
+      <div class="crop-card">
+        <div class="crop-hdr"><strong>Step 2 &middot; B6 Hana</strong><span class="crop-gain">+0.204 cos</span></div>
+        <div class="crop-trio">
+          <div><img src="rsi_12char/cast/f9_hana.png" alt="Hana Ref" loading="lazy" /><span>Ref</span></div>
+          <div><img src="rsi_12char/crop_hana_in.png" alt="Hana Base" loading="lazy" /><span>Iter 1 (0.557)</span></div>
+          <div><img src="rsi_12char/crop_hana_out.png" alt="Hana RSI" loading="lazy" /><span>Iter 2 (0.761)</span></div>
+        </div>
+        <div class="crop-foot"><span>Seed 4317 (2nd try, 13.4s)</span><span>Collateral Drift: 0.000</span><span>Pass: 10/12 &middot; RSI 71.35</span></div>
+      </div>
+      <div class="crop-card">
+        <div class="crop-hdr"><strong>Step 3 &middot; B4 Priya</strong><span class="crop-gain">+0.360 cos</span></div>
+        <div class="crop-trio">
+          <div><img src="rsi_12char/cast/f11_priya.png" alt="Priya Ref" loading="lazy" /><span>Ref</span></div>
+          <div><img src="rsi_12char/crop_priya_in.png" alt="Priya Base" loading="lazy" /><span>Iter 1 (0.560)</span></div>
+          <div><img src="rsi_12char/crop_priya_out.png" alt="Priya RSI" loading="lazy" /><span>Iter 2 (0.920)</span></div>
+        </div>
+        <div class="crop-foot"><span>Seed 4400 (1st try, 6.6s)</span><span>Collateral Drift: 0.000</span><span>Pass: 11/12 &middot; RSI 76.09</span></div>
+      </div>
+      <div class="crop-card">
+        <div class="crop-hdr"><strong>Step 4 &middot; B2 Nadia</strong><span class="crop-gain">+0.162 cos</span></div>
+        <div class="crop-trio">
+          <div><img src="rsi_12char/cast/f7_nadia.png" alt="Nadia Ref" loading="lazy" /><span>Ref</span></div>
+          <div><img src="rsi_12char/crop_nadia_in.png" alt="Nadia Base" loading="lazy" /><span>Iter 1 (0.580)</span></div>
+          <div><img src="rsi_12char/crop_nadia_out.png" alt="Nadia RSI" loading="lazy" /><span>Iter 2 (0.742)</span></div>
+        </div>
+        <div class="crop-foot"><span>Seed 4500 (1st try, 6.9s)</span><span>Collateral Drift: 0.000</span><span>Pass: 12/12 &middot; RSI 79.27</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>8. Complete 12-Slot Placement &amp; Identity Telemetry Table</h2>
+    <p class="sec-note">
+      Hungarian optimal 12-to-12 assignment in <code>vanalysis</code> FaceNet 512-D space. Every slot matches its exact expected character with zero swaps.
+    </p>
+    <div class="table-wrap">
+      <table class="tele">
+        <thead>
+          <tr>
+            <th>Slot</th>
+            <th>Row</th>
+            <th>Expected &rarr; Assigned</th>
+            <th class="num">Iter 0 (Base)</th>
+            <th class="num">Iter 1 (2&times;6)</th>
+            <th class="num">Iter 2 (RSI)</th>
+            <th class="num">&Delta; (I1 &rarr; I2)</th>
+            <th class="num">12-Way Margin</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>B1</strong></td><td>Back (Standing)</td><td>Viktor &rarr; Viktor</td><td class="num">0.775</td><td class="num">0.805</td><td class="num"><strong>0.805</strong></td><td class="num">0.000</td><td class="num">+0.567</td><td><span class="pill ok">EXACT &middot; PASS</span></td></tr>
+          <tr class="repaired"><td><strong>B2</strong></td><td>Back (Standing)</td><td>Nadia &rarr; Nadia</td><td class="num">0.668</td><td class="num"><span class="pill warn">0.580</span></td><td class="num"><strong>0.742</strong></td><td class="num" style="color:var(--pass);font-weight:700;">+0.162</td><td class="num">+0.397</td><td><span class="pill ok">REPAIRED &middot; PASS</span></td></tr>
+          <tr><td><strong>B3</strong></td><td>Back (Standing)</td><td>Marcus &rarr; Marcus</td><td class="num">0.732</td><td class="num">0.715</td><td class="num"><strong>0.715</strong></td><td class="num">0.000</td><td class="num">+0.526</td><td><span class="pill ok">EXACT &middot; PASS</span></td></tr>
+          <tr class="repaired"><td><strong>B4</strong></td><td>Back (Standing)</td><td>Priya &rarr; Priya</td><td class="num"><span class="pill warn">0.520</span></td><td class="num"><span class="pill warn">0.560</span></td><td class="num"><strong>0.920</strong></td><td class="num" style="color:var(--pass);font-weight:700;">+0.360</td><td class="num">+0.665</td><td><span class="pill ok">REPAIRED &middot; PASS</span></td></tr>
+          <tr class="repaired"><td><strong>B5</strong></td><td>Back (Standing)</td><td>Diego &rarr; Diego</td><td class="num">0.712</td><td class="num"><span class="pill warn">0.540</span></td><td class="num"><strong>0.833</strong></td><td class="num" style="color:var(--pass);font-weight:700;">+0.293</td><td class="num">+0.544</td><td><span class="pill ok">REPAIRED &middot; PASS</span></td></tr>
+          <tr class="repaired"><td><strong>B6</strong></td><td>Back (Standing)</td><td>Hana &rarr; Hana</td><td class="num">0.634</td><td class="num"><span class="pill warn">0.557</span></td><td class="num"><strong>0.761</strong></td><td class="num" style="color:var(--pass);font-weight:700;">+0.204</td><td class="num">+0.410</td><td><span class="pill ok">REPAIRED &middot; PASS</span></td></tr>
+          <tr><td><strong>F1</strong></td><td>Front (Seated)</td><td>Riya &rarr; Riya</td><td class="num">0.769</td><td class="num">0.763</td><td class="num"><strong>0.763</strong></td><td class="num">0.000</td><td class="num">+0.471</td><td><span class="pill ok">EXACT &middot; PASS</span></td></tr>
+          <tr><td><strong>F2</strong></td><td>Front (Seated)</td><td>Chloe &rarr; Chloe</td><td class="num">0.668</td><td class="num">0.729</td><td class="num"><strong>0.729</strong></td><td class="num">0.000</td><td class="num">+0.562</td><td><span class="pill ok">EXACT &middot; PASS</span></td></tr>
+          <tr><td><strong>F3</strong></td><td>Front (Seated)</td><td>Zara &rarr; Zara</td><td class="num">0.776</td><td class="num">0.828</td><td class="num"><strong>0.828</strong></td><td class="num">0.000</td><td class="num">+0.436</td><td><span class="pill ok">EXACT &middot; PASS</span></td></tr>
+          <tr><td><strong>F4</strong></td><td>Front (Seated)</td><td>Mateo &rarr; Mateo</td><td class="num">0.775</td><td class="num">0.755</td><td class="num"><strong>0.755</strong></td><td class="num">0.000</td><td class="num">+0.500</td><td><span class="pill ok">EXACT &middot; PASS</span></td></tr>
+          <tr><td><strong>F5</strong></td><td>Front (Seated)</td><td>Sam &rarr; Sam</td><td class="num">0.686</td><td class="num">0.789</td><td class="num"><strong>0.789</strong></td><td class="num">0.000</td><td class="num">+0.529</td><td><span class="pill ok">EXACT &middot; PASS</span></td></tr>
+          <tr><td><strong>F6</strong></td><td>Front (Seated)</td><td>Liam &rarr; Liam</td><td class="num">0.631</td><td class="num">0.772</td><td class="num"><strong>0.772</strong></td><td class="num">0.000</td><td class="num">+0.531</td><td><span class="pill ok">EXACT &middot; PASS</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>9. 12-Character Iteration Log (Iter 0 &rarr; Iter 1 &rarr; Iter 2)</h2>
+    <p class="sec-note">
+      Progression from uncalibrated 12-reference generation (<code>Iter 0</code>) to exact-headcount structured 2&times;6 layout (<code>Iter 1</code>) and final Surgical Masked RSI (<code>Iter 2</code>).
+    </p>
+
+    <div class="iter">
+      <div class="iter-hdr">
+        <div class="iter-title"><b>12-Char Iter 0</b> &mdash; Baseline 12-reference generation (12/12 exact slots, 13/12 phantom face detected)</div>
+        <div class="iter-badges"><span class="status base">Baseline</span><span class="score-box">RSI 70.26 / 100</span></div>
+      </div>
+      <div class="metrics-row">
+        <span>Detected: <b>13 / 12</b></span>
+        <span>Exact Slots: <b>12 / 12</b></span>
+        <span>Pass (&ge;0.60): <b>11 / 12</b></span>
+        <span>Mean ID: <b>0.696</b></span>
+        <span>Min ID: <b>0.520 (Priya)</b></span>
+        <span>Min Margin: <b>+0.278</b></span>
+      </div>
+      <div class="pair">
+        <div><div class="fig-lbl">12-Char Iter 0 (Baseline)</div><img src="rsi_12char/iter_0_12char_baseline.png" alt="12-char Iter 0 baseline" loading="lazy" /></div>
+        <div><div class="fig-lbl">vanalysis 12-Slot Overlay</div><img src="rsi_12char/iter_0_12char_annot.png" alt="12-char Iter 0 overlay" loading="lazy" /></div>
+      </div>
+    </div>
+
+    <div class="iter">
+      <div class="iter-hdr">
+        <div class="iter-title"><b>12-Char Iter 1</b> &mdash; Structured 2&times;6 layout (exact 12/12 headcount &amp; slots, 4 back-row faces attenuated &lt; 0.60)</div>
+        <div class="iter-badges"><span class="status base">Pre-RSI 2&times;6</span><span class="score-box">RSI 69.60 / 100</span></div>
+      </div>
+      <div class="metrics-row">
+        <span>Detected: <b>12 / 12</b></span>
+        <span>Exact Slots: <b>12 / 12</b></span>
+        <span>Pass (&ge;0.60): <b>8 / 12</b></span>
+        <span>Mean ID: <b>0.699</b></span>
+        <span>Min ID: <b>0.540 (Diego)</b></span>
+        <span>Min Margin: <b>+0.242</b></span>
+      </div>
+      <div class="pair">
+        <div><div class="fig-lbl">12-Char Iter 1 (Structured 2&times;6)</div><img src="rsi_12char/iter_1_12char_structured.png" alt="12-char Iter 1 structured" loading="lazy" /></div>
+        <div><div class="fig-lbl">vanalysis 12-Slot Overlay</div><img src="rsi_12char/iter_1_12char_annot.png" alt="12-char Iter 1 overlay" loading="lazy" /></div>
+      </div>
+    </div>
+
+    <div class="iter">
+      <div class="iter-hdr">
+        <div class="iter-title"><b>12-Char Iter 2</b> &mdash; Surgical Face-Crop Masked RSI (4 back-row repairs, 12/12 green pass, 0.000 collateral drift)</div>
+        <div class="iter-badges"><span class="status acc">Accepted &middot; 12/12 Pass</span><span class="score-box">RSI 79.27 / 100</span></div>
+      </div>
+      <div class="metrics-row">
+        <span>Detected: <b>12 / 12</b></span>
+        <span>Exact Slots: <b>12 / 12</b></span>
+        <span>Pass (&ge;0.60): <b>12 / 12</b></span>
+        <span>Mean ID: <b>0.784</b></span>
+        <span>Min ID: <b>0.715 (Marcus)</b></span>
+        <span>Min Margin: <b>+0.397</b></span>
+      </div>
+      <div class="pair">
+        <div><div class="fig-lbl">12-Char Iter 2 (Surgical RSI Master)</div><img src="rsi_12char/iter_2_12char_surgical_rsi.png" alt="12-char Iter 2 master" loading="lazy" /></div>
+        <div><div class="fig-lbl">vanalysis 12-Slot Overlay</div><img src="rsi_12char/iter_2_12char_annot.png" alt="12-char Iter 2 overlay" loading="lazy" /></div>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <span>CineMatrix Applied Media R&amp;D &middot; Evaluator: <code>vanalysis</code> (MTCNN + InceptionResnetV1 VGGFace2 512-D)</span>
-    <span>Artifacts: <a href="rsi_demo/surgical_masked_rsi_paper.pdf" style="color:var(--ink);">surgical_masked_rsi_paper.pdf</a> &middot; <a href="rsi_demo/rsi_history.json" style="color:var(--ink);">rsi_history.json</a></span>
+    <span>Artifacts: <a href="rsi_demo/surgical_masked_rsi_paper.pdf" style="color:var(--ink);">surgical_masked_rsi_paper.pdf</a> &middot; <a href="rsi_demo/rsi_history.json" style="color:var(--ink);">rsi_history.json</a> &middot; <a href="rsi_12char/rsi_12char_history.json" style="color:var(--ink);">rsi_12char_history.json</a></span>
   </footer>
 
 </div>
