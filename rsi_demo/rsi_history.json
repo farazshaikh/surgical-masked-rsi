@@ -1,0 +1,509 @@
+[
+  {
+    "iter": 0,
+    "action": "Initial 6-person composite (uncorrected baseline)",
+    "targets": [],
+    "accepted": true,
+    "img": "rsi_demo/iter_0_baseline.png",
+    "annot": "rsi_demo/iter_0_annot.png",
+    "metrics": {
+      "composite": 65.94,
+      "id_mean": 0.569,
+      "id_min": 0.411,
+      "margin_min": 0.326,
+      "sharp_mean": 1.0,
+      "color_mean": 0.822,
+      "dyn_range": 1.0,
+      "faces_detected": 7,
+      "per_char": {
+        "Riya": {
+          "cos": 0.532,
+          "margin": 0.326,
+          "sharp": 1.0,
+          "lap_var": 354.5,
+          "color": 0.949,
+          "box": [
+            172,
+            222,
+            244,
+            338
+          ]
+        },
+        "Chloe": {
+          "cos": 0.592,
+          "margin": 0.406,
+          "sharp": 1.0,
+          "lap_var": 483.9,
+          "color": 0.797,
+          "box": [
+            358,
+            223,
+            429,
+            330
+          ]
+        },
+        "Zara": {
+          "cos": 0.736,
+          "margin": 0.636,
+          "sharp": 1.0,
+          "lap_var": 273.3,
+          "color": 0.924,
+          "box": [
+            533,
+            217,
+            609,
+            324
+          ]
+        },
+        "Mateo": {
+          "cos": 0.465,
+          "margin": 0.344,
+          "sharp": 1.0,
+          "lap_var": 260.9,
+          "color": 0.815,
+          "box": [
+            729,
+            96,
+            802,
+            197
+          ]
+        },
+        "Sam": {
+          "cos": 0.411,
+          "margin": 0.343,
+          "sharp": 1.0,
+          "lap_var": 418.9,
+          "color": 0.601,
+          "box": [
+            921,
+            155,
+            1010,
+            274
+          ]
+        },
+        "Liam": {
+          "cos": 0.677,
+          "margin": 0.543,
+          "sharp": 1.0,
+          "lap_var": 538.8,
+          "color": 0.843,
+          "box": [
+            1107,
+            230,
+            1199,
+            359
+          ]
+        }
+      }
+    }
+  },
+  {
+    "iter": 1,
+    "action": "Targeted RSI Repair on Sam, Mateo, Riya + 35mm skin/catchlight realism pass",
+    "targets": [
+      "Sam",
+      "Mateo",
+      "Riya"
+    ],
+    "accepted": false,
+    "img": "rsi_demo/iter_1_cand.png",
+    "annot": "rsi_demo/iter_1_annot.png",
+    "metrics": {
+      "composite": 56.87,
+      "id_mean": 0.512,
+      "id_min": 0.353,
+      "margin_min": 0.148,
+      "sharp_mean": 0.991,
+      "color_mean": 0.803,
+      "dyn_range": 1.0,
+      "faces_detected": 6,
+      "per_char": {
+        "Riya": {
+          "cos": 0.646,
+          "margin": 0.381,
+          "sharp": 1.0,
+          "lap_var": 305.9,
+          "color": 0.866,
+          "box": [
+            173,
+            222,
+            247,
+            336
+          ]
+        },
+        "Chloe": {
+          "cos": 0.411,
+          "margin": 0.33,
+          "sharp": 1.0,
+          "lap_var": 585.7,
+          "color": 0.793,
+          "box": [
+            361,
+            223,
+            435,
+            333
+          ]
+        },
+        "Zara": {
+          "cos": 0.539,
+          "margin": 0.438,
+          "sharp": 1.0,
+          "lap_var": 273.5,
+          "color": 0.9,
+          "box": [
+            541,
+            213,
+            617,
+            321
+          ]
+        },
+        "Mateo": {
+          "cos": 0.447,
+          "margin": 0.375,
+          "sharp": 0.948,
+          "lap_var": 246.5,
+          "color": 0.869,
+          "box": [
+            742,
+            97,
+            817,
+            200
+          ]
+        },
+        "Sam": {
+          "cos": 0.353,
+          "margin": 0.148,
+          "sharp": 1.0,
+          "lap_var": 409.4,
+          "color": 0.524,
+          "box": [
+            935,
+            158,
+            1027,
+            277
+          ]
+        },
+        "Liam": {
+          "cos": 0.678,
+          "margin": 0.564,
+          "sharp": 1.0,
+          "lap_var": 779.8,
+          "color": 0.866,
+          "box": [
+            1122,
+            225,
+            1220,
+            365
+          ]
+        }
+      }
+    }
+  },
+  {
+    "iter": 2,
+    "action": "Targeted RSI Repair on Sam, Mateo, Riya + 35mm skin/catchlight realism pass",
+    "targets": [
+      "Sam",
+      "Mateo",
+      "Riya"
+    ],
+    "accepted": false,
+    "img": "rsi_demo/iter_2_cand.png",
+    "annot": "rsi_demo/iter_2_annot.png",
+    "metrics": {
+      "composite": 65.02,
+      "id_mean": 0.563,
+      "id_min": 0.435,
+      "margin_min": 0.304,
+      "sharp_mean": 0.946,
+      "color_mean": 0.807,
+      "dyn_range": 1.0,
+      "faces_detected": 6,
+      "per_char": {
+        "Riya": {
+          "cos": 0.666,
+          "margin": 0.466,
+          "sharp": 0.699,
+          "lap_var": 181.7,
+          "color": 0.892,
+          "box": [
+            151,
+            229,
+            233,
+            340
+          ]
+        },
+        "Chloe": {
+          "cos": 0.435,
+          "margin": 0.304,
+          "sharp": 1.0,
+          "lap_var": 652.3,
+          "color": 0.785,
+          "box": [
+            359,
+            222,
+            432,
+            331
+          ]
+        },
+        "Zara": {
+          "cos": 0.561,
+          "margin": 0.42,
+          "sharp": 0.979,
+          "lap_var": 254.6,
+          "color": 0.906,
+          "box": [
+            541,
+            216,
+            616,
+            321
+          ]
+        },
+        "Mateo": {
+          "cos": 0.492,
+          "margin": 0.492,
+          "sharp": 1.0,
+          "lap_var": 294.1,
+          "color": 0.87,
+          "box": [
+            736,
+            97,
+            814,
+            201
+          ]
+        },
+        "Sam": {
+          "cos": 0.532,
+          "margin": 0.342,
+          "sharp": 1.0,
+          "lap_var": 462.9,
+          "color": 0.536,
+          "box": [
+            932,
+            155,
+            1027,
+            278
+          ]
+        },
+        "Liam": {
+          "cos": 0.694,
+          "margin": 0.551,
+          "sharp": 1.0,
+          "lap_var": 727.1,
+          "color": 0.852,
+          "box": [
+            1122,
+            229,
+            1217,
+            366
+          ]
+        }
+      }
+    }
+  },
+  {
+    "iter": 3,
+    "action": "Targeted RSI Repair on Sam, Mateo, Riya + 35mm skin/catchlight realism pass",
+    "targets": [
+      "Sam",
+      "Mateo",
+      "Riya"
+    ],
+    "accepted": false,
+    "img": "rsi_demo/iter_3_cand.png",
+    "annot": "rsi_demo/iter_3_annot.png",
+    "metrics": {
+      "composite": 59.83,
+      "id_mean": 0.498,
+      "id_min": 0.349,
+      "margin_min": 0.269,
+      "sharp_mean": 1.0,
+      "color_mean": 0.811,
+      "dyn_range": 1.0,
+      "faces_detected": 6,
+      "per_char": {
+        "Riya": {
+          "cos": 0.482,
+          "margin": 0.269,
+          "sharp": 1.0,
+          "lap_var": 345.8,
+          "color": 0.975,
+          "box": [
+            174,
+            221,
+            248,
+            340
+          ]
+        },
+        "Chloe": {
+          "cos": 0.46,
+          "margin": 0.35,
+          "sharp": 1.0,
+          "lap_var": 610.2,
+          "color": 0.769,
+          "box": [
+            359,
+            221,
+            433,
+            335
+          ]
+        },
+        "Zara": {
+          "cos": 0.524,
+          "margin": 0.471,
+          "sharp": 1.0,
+          "lap_var": 259.9,
+          "color": 0.931,
+          "box": [
+            544,
+            217,
+            620,
+            324
+          ]
+        },
+        "Mateo": {
+          "cos": 0.477,
+          "margin": 0.391,
+          "sharp": 1.0,
+          "lap_var": 304.6,
+          "color": 0.857,
+          "box": [
+            739,
+            92,
+            818,
+            200
+          ]
+        },
+        "Sam": {
+          "cos": 0.349,
+          "margin": 0.274,
+          "sharp": 1.0,
+          "lap_var": 412.8,
+          "color": 0.497,
+          "box": [
+            938,
+            154,
+            1027,
+            271
+          ]
+        },
+        "Liam": {
+          "cos": 0.698,
+          "margin": 0.543,
+          "sharp": 1.0,
+          "lap_var": 562.1,
+          "color": 0.841,
+          "box": [
+            1126,
+            232,
+            1218,
+            359
+          ]
+        }
+      }
+    }
+  },
+  {
+    "iter": 4,
+    "action": "Breakthrough: Surgical Face-Crop Masked RSI (patched: Sam (0.41\u21920.79), Mateo (0.47\u21920.72), Riya (0.53\u21920.76), Chloe (0.59\u21920.69) \u2014 zero collateral drift!)",
+    "targets": [
+      "Sam",
+      "Mateo",
+      "Riya",
+      "Chloe"
+    ],
+    "accepted": true,
+    "img": "rsi_demo/iter_4_surgical_rsi.png",
+    "annot": "rsi_demo/iter_4_surgical_annot.png",
+    "metrics": {
+      "composite": 79.55,
+      "id_mean": 0.729,
+      "id_min": 0.677,
+      "margin_min": 0.536,
+      "sharp_mean": 1.0,
+      "color_mean": 0.807,
+      "dyn_range": 1.0,
+      "faces_detected": 7,
+      "per_char": {
+        "Riya": {
+          "cos": 0.762,
+          "margin": 0.536,
+          "sharp": 1.0,
+          "lap_var": 402.7,
+          "color": 0.878,
+          "box": [
+            171,
+            222,
+            252,
+            337
+          ]
+        },
+        "Chloe": {
+          "cos": 0.688,
+          "margin": 0.689,
+          "sharp": 1.0,
+          "lap_var": 370.5,
+          "color": 0.717,
+          "box": [
+            357,
+            223,
+            428,
+            324
+          ]
+        },
+        "Zara": {
+          "cos": 0.736,
+          "margin": 0.636,
+          "sharp": 1.0,
+          "lap_var": 273.3,
+          "color": 0.924,
+          "box": [
+            533,
+            217,
+            609,
+            324
+          ]
+        },
+        "Mateo": {
+          "cos": 0.723,
+          "margin": 0.577,
+          "sharp": 1.0,
+          "lap_var": 300.2,
+          "color": 0.817,
+          "box": [
+            727,
+            92,
+            803,
+            199
+          ]
+        },
+        "Sam": {
+          "cos": 0.788,
+          "margin": 0.731,
+          "sharp": 1.0,
+          "lap_var": 455.2,
+          "color": 0.663,
+          "box": [
+            921,
+            152,
+            1009,
+            270
+          ]
+        },
+        "Liam": {
+          "cos": 0.677,
+          "margin": 0.543,
+          "sharp": 1.0,
+          "lap_var": 538.8,
+          "color": 0.843,
+          "box": [
+            1107,
+            230,
+            1199,
+            359
+          ]
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Surgical Face-Crop Masked Recursive Self-Improvement for Multi-Character Diffusion Ensembles</title>
+<style>
+  @page {
+    size: letter;
+    margin: 0.68in 0.72in 0.74in 0.72in;
+    @top-left {
+      content: "SURGICAL FACE-CROP MASKED RSI FOR MULTI-CHARACTER ENSEMBLES";
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 7.5pt;
+      letter-spacing: 0.06em;
+      color: #666666;
+    }
+    @top-right {
+      content: "TECHNICAL REPORT · DEC 2026";
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 7.5pt;
+      letter-spacing: 0.06em;
+      color: #666666;
+    }
+    @bottom-center {
+      content: counter(page);
+      font-family: "Georgia", "Times New Roman", serif;
+      font-size: 9pt;
+      color: #444444;
+    }
+  }
+  @page :first {
+    @top-left { content: none; }
+    @top-right { content: none; }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    color: #141414;
+    font-family: "Georgia", "Times New Roman", Times, serif;
+    font-size: 9.6pt;
+    line-height: 1.44;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Title block */
+  .title-block {
+    text-align: center;
+    border-top: 2px solid #141414;
+    border-bottom: 1px solid #cccccc;
+    padding: 16px 12px 14px;
+    margin-bottom: 14px;
+  }
+  .doc-type {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 7.8pt;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #555555;
+    margin-bottom: 7px;
+  }
+  h1.paper-title {
+    font-size: 15.2pt;
+    font-weight: 700;
+    line-height: 1.24;
+    margin: 0 0 9px;
+    color: #0d0d0d;
+  }
+  code {
+    font-family: "DejaVu Sans Mono", ui-monospace, monospace;
+    font-size: 0.83em;
+    color: #1f1f1f;
+  }
+  .authors {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.2pt;
+    font-weight: 500;
+    color: #222222;
+    margin-bottom: 3px;
+  }
+  .affiliation {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.2pt;
+    color: #5a5a5a;
+  }
+
+  /* Abstract */
+  .abstract-box {
+    background: #f7f6f3;
+    border-left: 2.5px solid #222222;
+    padding: 10px 14px;
+    margin: 0 0 14px;
+  }
+  .abstract-label {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #222222;
+    margin-bottom: 4px;
+  }
+  .abstract-box p {
+    margin: 0;
+    font-size: 9pt;
+    line-height: 1.42;
+    color: #222222;
+    text-align: justify;
+  }
+
+  /* Two-column academic body where appropriate */
+  .two-col {
+    column-count: 2;
+    column-gap: 18px;
+    text-align: justify;
+  }
+  .two-col p {
+    margin: 0 0 7px;
+  }
+
+  h2 {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 10.6pt;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #111111;
+    border-bottom: 0.75px solid #d2d0ca;
+    padding-bottom: 3px;
+    margin: 13px 0 7px;
+    break-after: avoid;
+  }
+  h3 {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #222222;
+    margin: 9px 0 4px;
+    break-after: avoid;
+  }
+  p {
+    margin: 0 0 7px;
+    text-align: justify;
+  }
+
+  /* KPI strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid #141414;
+    border-bottom: 1px solid #141414;
+    margin: 10px 0 14px;
+    background: #faf9f6;
+  }
+  .kpi-cell {
+    padding: 7px 8px;
+    border-right: 0.5px solid #d6d4ce;
+    text-align: center;
+  }
+  .kpi-cell:last-child { border-right: none; }
+  .kpi-val {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: #111111;
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-delta {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 7.6pt;
+    font-weight: 600;
+    color: #1b5e3a;
+    margin-top: 1px;
+  }
+  .kpi-lbl {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 7pt;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #555555;
+    margin-top: 2px;
+  }
+
+  /* Figures */
+  .figure {
+    margin: 10px 0 12px;
+    break-inside: avoid;
+  }
+  .figure-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .figure-frame {
+    border: 0.75px solid #d4d2cc;
+    background: #ffffff;
+    padding: 4px;
+  }
+  .figure-frame img {
+    width: 100%;
+    display: block;
+  }
+  .subcap {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 7.6pt;
+    color: #444444;
+    margin-top: 4px;
+    text-align: center;
+  }
+  .caption {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.1pt;
+    line-height: 1.38;
+    color: #333333;
+    margin-top: 5px;
+    text-align: left;
+  }
+  .caption b { color: #111111; }
+
+  /* 6-portrait cast grid */
+  .cast-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+  }
+  .cast-card {
+    border: 0.75px solid #d4d2cc;
+    background: #faf9f6;
+    padding: 4px;
+  }
+  .cast-card img {
+    width: 100%;
+    aspect-ratio: 832 / 1152;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .cast-name {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #111111;
+    line-height: 1.2;
+  }
+  .cast-meta {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 6.8pt;
+    color: #555555;
+    line-height: 1.25;
+    margin-top: 2px;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 11px;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    font-variant-numeric: tabular-nums;
+    break-inside: avoid;
+  }
+  thead th {
+    border-top: 1.25px solid #141414;
+    border-bottom: 0.75px solid #141414;
+    padding: 5px 6px;
+    text-align: left;
+    font-weight: 700;
+    color: #111111;
+    background: #f7f6f3;
+  }
+  tbody td {
+    border-bottom: 0.5px solid #dcdad4;
+    padding: 4.5px 6px;
+    color: #222222;
+    vertical-align: top;
+  }
+  tbody tr:last-child td {
+    border-bottom: 1.25px solid #141414;
+  }
+  .num { text-align: right; font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 7.7pt; }
+  .row-highlight td { background: #f2f6f3; font-weight: 600; }
+  .tag-pass { color: #1b5e3a; font-weight: 700; }
+  .tag-warn { color: #8a5a00; font-weight: 700; }
+  .tag-fail { color: #9b2c2c; font-weight: 700; }
+
+  /* Algorithm box */
+  .algo-box {
+    border-top: 1.25px solid #141414;
+    border-bottom: 1.25px solid #141414;
+    background: #faf9f6;
+    padding: 8px 11px;
+    margin: 9px 0 11px;
+    break-inside: avoid;
+  }
+  .algo-title {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.4pt;
+    font-weight: 700;
+    border-bottom: 0.5px solid #cccccc;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+    color: #111111;
+  }
+  .algo-code {
+    font-family: "DejaVu Sans Mono", ui-monospace, monospace;
+    font-size: 7.4pt;
+    line-height: 1.46;
+    color: #1c1c1c;
+    margin: 0;
+    white-space: pre-wrap;
+  }
+
+  /* Equation block */
+  .eq-box {
+    background: #faf9f6;
+    border: 0.5px solid #dcdad4;
+    padding: 6px 10px;
+    margin: 7px 0 9px;
+    font-family: "Georgia", serif;
+    font-size: 9pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    break-inside: avoid;
+  }
+  .eq-num {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8pt;
+    color: #555555;
+  }
+
+  /* Crop audit table */
+  .crop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+  .crop-col {
+    border: 0.75px solid #d4d2cc;
+    background: #faf9f6;
+    padding: 6px;
+  }
+  .crop-col-hdr {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 8.2pt;
+    font-weight: 700;
+    color: #111111;
+    border-bottom: 0.5px solid #d4d2cc;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .crop-trio {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 4px;
+    margin-bottom: 5px;
+  }
+  .crop-trio img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    border: 0.5px solid #cccccc;
+  }
+  .crop-trio-lbl {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 6.4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #555555;
+    text-align: center;
+    margin-top: 2px;
+  }
+  .crop-stats {
+    font-family: "DejaVu Sans Mono", ui-monospace, monospace;
+    font-size: 6.9pt;
+    line-height: 1.4;
+    color: #222222;
+  }
+
+  .page-break { page-break-before: always; break-before: page; }
+
+  .refs {
+    font-size: 8.2pt;
+    line-height: 1.38;
+    padding-left: 16px;
+    margin: 4px 0 0;
+  }
+  .refs li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="title-block">
+  <div class="doc-type">CineMatrix &amp; VMonad Media Research · Technical Report</div>
+  <h1 class="paper-title">Surgical Face-Crop Masked Recursive Self-Improvement:<br/>Eliminating Collateral Identity Drift in Multi-Character Diffusion Ensembles</h1>
+  <div class="authors">CineMatrix Applied Media R&amp;D</div>
+  <div class="affiliation">VMonad Media Infrastructure · December 2026</div>
+</div>
+
+<div class="abstract-box">
+  <div class="abstract-label">Abstract</div>
+  <p>
+    Multi-character image generation in modern diffusion models suffers from severe <em>identity drift</em> and <em>cross-character feature bleed</em> whenever four or more reference subjects share a single frame. While naive iterative re-editing can improve a targeted subject, we demonstrate empirically that full-frame diffusion refinement exhibits strong <strong>collateral drift coupling</strong>: repairing drifted faces degrades already-faithful characters in the same scene, causing global ensemble quality to regress. We present a two-part solution combining (1) <strong>6-Axis Orthogonal Ensemble Casting</strong> to maximize inter-character separability in perceptual face space, and (2) <strong>Surgical Face-Crop Masked Recursive Self-Improvement (RSI)</strong> driven by an objective 5-signal verification engine (512-D FaceNet cosine similarity with Hungarian assignment, inter-character swap margin, Laplacian skin sharpness, CIELAB skin color lock, and luminance dynamic range). By isolating each under-threshold face into an expanded 2.2&times; crop, repairing it against its canonical portrait, and accepting a feathered-elliptical composite only under a strict monotonic identity guard, our loop elevates a 6-person sitcom ensemble from an uncorrected baseline RSI of <strong>65.94</strong> (2/6 passing, min FaceNet cosine 0.411) to <strong>79.55 (+13.61)</strong> with <strong>6/6 characters passing</strong> (mean cosine 0.729, min cosine 0.677, min swap margin +0.536) and <strong>zero collateral regression</strong> on untouched subjects.
+  </p>
+</div>
+
+<div class="kpi-strip">
+  <div class="kpi-cell">
+    <div class="kpi-val">65.94 &rarr; 79.55</div>
+    <div class="kpi-delta">+13.61 Composite RSI</div>
+    <div class="kpi-lbl">Overall Score</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-val">0.569 &rarr; 0.729</div>
+    <div class="kpi-delta">+0.160 Cosine</div>
+    <div class="kpi-lbl">Mean FaceNet ID</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-val">0.411 &rarr; 0.677</div>
+    <div class="kpi-delta">+0.266 Floor Lift</div>
+    <div class="kpi-lbl">Worst-Case ID</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-val">+0.326 &rarr; +0.536</div>
+    <div class="kpi-delta">+0.210 Separability</div>
+    <div class="kpi-lbl">Min Swap Margin</div>
+  </div>
+  <div class="kpi-cell">
+    <div class="kpi-val">2 / 6 &rarr; 6 / 6</div>
+    <div class="kpi-delta">0.000 Collateral Drift</div>
+    <div class="kpi-lbl">Cast Pass Rate</div>
+  </div>
+</div>
+
+<div class="figure">
+  <div class="figure-pair">
+    <div class="figure-frame">
+      <img src="print_jpg/iter_0_baseline.jpg" alt="Baseline 6-person composite" />
+      <div class="subcap">(a) Uncorrected Baseline (Iter 0) — RSI 65.94 · Mean ID 0.569 · 2/6 Pass</div>
+    </div>
+    <div class="figure-frame">
+      <img src="print_jpg/iter_4_surgical_rsi.jpg" alt="Surgical Masked RSI composite" />
+      <div class="subcap">(b) Surgical Face-Crop Masked RSI (Iter 4) — RSI 79.55 · Mean ID 0.729 · 6/6 Pass</div>
+    </div>
+  </div>
+  <div class="caption">
+    <b>Figure 1. End-to-end ensemble restoration on a 6-character coffee-shop wide shot (1344&times;768).</b> In the baseline composite (a), four of six subjects drift below the 0.60 FaceNet verification threshold (Sam: 0.411, Mateo: 0.465, Riya: 0.532, Chloe: 0.592). Surgical Face-Crop Masked RSI (b) repairs all four drifted faces in isolation while leaving already-accurate subjects (Zara: 0.736, Liam: 0.677) pixel-identical.
+  </div>
+</div>
+
+<h2>1. Introduction</h2>
+<div class="two-col">
+  <p>
+    Narrative cinema and episodic television rely on ensemble scenes—conversations around a café couch, dinner table, or workspace—where multiple recurring characters appear simultaneously in medium or wide framing. In multi-reference image diffusion systems (e.g., MiniMax-H3 multi-image conditioning via <code>&lt;Picture 1&gt;..&lt;Picture N&gt;</code>), conditioning capacity saturates rapidly as <em>N</em> grows beyond two or three subjects. At <em>N = 6</em>, each face occupies only 70&ndash;95 pixels horizontally inside a 1344&times;768 frame, leading to attenuated facial structure, averaged skin tone, and identity leakage between adjacent characters.
+  </p>
+  <p>
+    A natural first hypothesis is to wrap the generator in a closed-loop <em>Recursive Self-Improvement (RSI)</em> cycle: score every face against its canonical portrait using a pretrained face-recognition embedding model, identify the lowest-scoring characters, and prompt the generator to re-edit the frame while emphasizing those references. In practice, we observe that <strong>full-frame re-editing fails to converge monotonically</strong>. Because global self-attention couples all spatial tokens during denoising, editing three drifted faces perturbs the latent trajectory of the remaining three faces, routinely dropping previously passing characters by 0.15&ndash;0.20 cosine similarity.
+  </p>
+  <p>
+    This report documents our empirical investigation of this failure mode and introduces <strong>Surgical Face-Crop Masked RSI</strong>, paired with <strong>6-Axis Orthogonal Ensemble Casting</strong>. Together, they establish a deterministic, strictly monotonic identity gate suitable for automated film and episodic production pipelines.
+  </p>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+
+
+<h2>2. Pre-Generation Defense: 6-Axis Orthogonal Ensemble Casting</h2>
+<p>
+  Before applying post-generation verification, character distinctiveness should be maximized at casting time so that even moderate generative drift cannot cause two characters to become perceptually confusable. Drawing on cognitive face-space theory (Valentine, 1991) and studio unit-still cinematography, we construct the 6-person sitcom cast across six mutually orthogonal visual axes: (1) craniofacial geometry, (2) skin luminance and undertone, (3) hair silhouette and color, (4) facial hair or eyewear anchor, (5) eye color and expression subtext, and (6) signature wardrobe hue. Each canonical reference portrait is generated at 832&times;1152 using an 85&ndash;105mm Kodak Vision3 500T unit-still prompt with short-side Rembrandt key lighting, crisp iris catchlights, and zero foreground props.
+</p>
+
+<div class="figure">
+  <div class="cast-grid">
+    <div class="cast-card">
+      <img src="print_jpg/f1_riya.jpg" alt="Riya canonical portrait" />
+      <div class="cast-name">1. Riya (27)</div>
+      <div class="cast-meta">Indian · Caramel skin · Big dark curls · Forest green</div>
+    </div>
+    <div class="cast-card">
+      <img src="print_jpg/f2_chloe.jpg" alt="Chloe canonical portrait" />
+      <div class="cast-name">2. Chloe (26)</div>
+      <div class="cast-meta">Fair freckled · Copper waves · Round gold glasses · Mustard</div>
+    </div>
+    <div class="cast-card">
+      <img src="print_jpg/f3_zara.jpg" alt="Zara canonical portrait" />
+      <div class="cast-name">3. Zara (28)</div>
+      <div class="cast-meta">Black · Deep espresso · Long micro-braids · Burgundy</div>
+    </div>
+    <div class="cast-card">
+      <img src="print_jpg/f4_mateo.jpg" alt="Mateo canonical portrait" />
+      <div class="cast-name">4. Mateo (29)</div>
+      <div class="cast-meta">Latino · Bronze-olive · Dark waves · Light scruff · Terracotta</div>
+    </div>
+    <div class="cast-card">
+      <img src="print_jpg/f5_sam.jpg" alt="Sam canonical portrait" />
+      <div class="cast-name">5. Sam (28)</div>
+      <div class="cast-meta">East-Asian · Sharp jaw · Sleek two-block · Clean-shaven · Cobalt</div>
+    </div>
+    <div class="cast-card">
+      <img src="print_jpg/f6_liam.jpg" alt="Liam canonical portrait" />
+      <div class="cast-name">6. Liam (30)</div>
+      <div class="cast-meta">Blonde · Full beard · Bright blue eyes · Indigo denim</div>
+    </div>
+  </div>
+  <div class="caption">
+    <b>Figure 2. Canonical 6-character orthogonal reference cast (832&times;1152 each).</b> Every character occupies a distinct outer-rim region of face space with zero overlap on hair silhouette, skin luminance, eyewear/beard anchor, or wardrobe hue. These six portraits serve as the ground-truth embedding gallery for the <code>vanalysis</code> verification engine.
+  </div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Character</th>
+      <th>Ethnicity / Skin Luminance</th>
+      <th>Hair Silhouette &amp; Color</th>
+      <th>Structural Anchor</th>
+      <th>Wardrobe Hue</th>
+      <th class="num">Base ID</th>
+      <th class="num">RSI ID</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>Riya</b> (27)</td>
+      <td>Indian · Warm caramel</td>
+      <td>Voluminous dark-chocolate curls</td>
+      <td>Dark-amber eyes, warm smile</td>
+      <td>Forest green</td>
+      <td class="num tag-warn">0.532</td>
+      <td class="num tag-pass">0.762</td>
+    </tr>
+    <tr>
+      <td><b>Chloe</b> (26)</td>
+      <td>Fair · Freckled</td>
+      <td>Bright copper-red loose waves</td>
+      <td>Thin round gold eyeglasses</td>
+      <td>Mustard yellow</td>
+      <td class="num tag-warn">0.592</td>
+      <td class="num tag-pass">0.688</td>
+    </tr>
+    <tr>
+      <td><b>Zara</b> (28)</td>
+      <td>Black · Deep espresso</td>
+      <td>Waist-length micro-braids + gold cuffs</td>
+      <td>Sculpted cheekbones</td>
+      <td>Deep burgundy</td>
+      <td class="num tag-pass">0.736</td>
+      <td class="num tag-pass">0.736</td>
+    </tr>
+    <tr>
+      <td><b>Mateo</b> (29)</td>
+      <td>Latino · Bronze-olive</td>
+      <td>Thick wavy dark-brown</td>
+      <td>Light 2-day scruff</td>
+      <td>Terracotta</td>
+      <td class="num tag-fail">0.465</td>
+      <td class="num tag-pass">0.723</td>
+    </tr>
+    <tr>
+      <td><b>Sam</b> (28)</td>
+      <td>East-Asian · Light neutral</td>
+      <td>Sleek glossy jet-black two-block</td>
+      <td>Clean-shaven sharp jawline</td>
+      <td>Cobalt blue</td>
+      <td class="num tag-fail">0.411</td>
+      <td class="num tag-pass">0.788</td>
+    </tr>
+    <tr>
+      <td><b>Liam</b> (30)</td>
+      <td>Fair · Warm Nordic</td>
+      <td>Tousled golden-blonde</td>
+      <td>Full trimmed beard, blue eyes</td>
+      <td>Indigo denim</td>
+      <td class="num tag-pass">0.677</td>
+      <td class="num tag-pass">0.677</td>
+    </tr>
+  </tbody>
+</table>
+<div class="caption" style="margin-top:-6px; margin-bottom:10px;">
+  <b>Table 1. 6-Axis Orthogonal Cast Matrix and FaceNet 512-D Identity Verification.</b> Orthogonality guarantees high inter-character swap margins (&ge; +0.326 even in the uncorrected baseline), allowing reliable Hungarian matching before surgical repair.
+</div>
+
+<h2>3. Objective 5-Signal Verification Engine (<code>vanalysis</code>)</h2>
+<p>
+  To eliminate subjective human cherry-picking, every generated candidate frame <em>I</em> is evaluated automatically using our GPU face-analysis stack (<code>vanalysis</code>: MTCNN multi-scale face detector + VGGFace2-pretrained <code>InceptionResnetV1</code> 512-D unit-normalized embeddings). Given canonical gallery embeddings {<em>e</em><sub>1</sub>, &hellip;, <em>e</em><sub>K</sub>} and detected frame face embeddings {<em>f</em><sub>1</sub>, &hellip;, <em>f</em><sub>M</sub>}, we construct the <em>K &times; M</em> cosine similarity matrix <em>S<sub>ij</sub> = e<sub>i</sub><sup>&top;</sup> f<sub>j</sub></em> and solve the optimal one-to-one assignment <em>&pi;</em> via the Hungarian algorithm (<code>scipy.optimize.linear_sum_assignment</code>). Five quantitative signals are extracted per frame:
+</p>
+
+<div class="two-col">
+  <p>
+    <b>1. Identity Fidelity (<em>ID<sub>mean</sub></em>, <em>ID<sub>min</sub></em>):</b> Both the ensemble mean cosine similarity and the worst-case floor <em>min<sub>i</sub> S<sub>i,&pi;(i)</sub></em>. Penalizing <em>ID<sub>min</sub></em> explicitly prevents an optimizer from inflating easy faces while ignoring a broken character.
+  </p>
+  <p>
+    <b>2. Swap Margin (<em>M<sub>min</sub></em>):</b> For each character <em>i</em>, the gap <em>S<sub>i,&pi;(i)</sub> &minus; max<sub>k&ne;i</sub> S<sub>k,&pi;(i)</sub></em> between the matched identity and the closest rival cast member. A high margin guarantees zero identity confusion or face swapping.
+  </p>
+  <p>
+    <b>3. Skin Sharpness (<em>Sharp</em>):</b> Laplacian variance <code>Var(&nabla;&sup2;Y)</code> within each aligned face crop, normalized against a 35mm photographic floor to penalize waxy or blurred diffusion artifacts.
+  </p>
+  <p>
+    <b>4. CIELAB Skin Color Lock (<em>Color</em>):</b> Perceptual chromatic distance in CIELAB space between the inner face patch and the canonical portrait, preventing unintended skin-tone washout under colored scene lighting.
+  </p>
+  <p>
+    <b>5. Cinema Dynamic Range (<em>Dyn</em>):</b> Luminance percentile spread across the full frame to ensure iterative edits do not crush shadows or clip highlights.
+  </p>
+</div>
+
+<div class="eq-box">
+  <span>
+    <b>RSI(<i>I</i>)</b> &isin; [0, 100] = <i>w</i><sub>1</sub>&middot;<i>ID</i><sub>mean</sub> + <i>w</i><sub>2</sub>&middot;<i>ID</i><sub>min</sub> + <i>w</i><sub>3</sub>&middot;<i>M</i><sub>min</sub> + <i>w</i><sub>4</sub>&middot;<i>Sharp</i> + <i>w</i><sub>5</sub>&middot;<i>Color</i> + <i>w</i><sub>6</sub>&middot;<i>Dyn</i>
+  </span>
+  <span class="eq-num">(1)</span>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+
+
+<h2>4. Method: Full-Frame Re-Editing vs. Surgical Face-Crop Masked RSI</h2>
+<div class="two-col">
+  <p>
+    We compare two closed-loop refinement architectures under the same generator (MiniMax-H3 Image) and the same <code>vanalysis</code> evaluator.
+  </p>
+  <p>
+    <b>Baseline Loop — Full-Frame Targeted RSI (Iterations 1&ndash;3):</b> At each iteration, characters scoring below the identity threshold (<em>cos &lt; 0.60</em>) are identified and fed back into the generator alongside the current best composite (<code>&lt;Picture 1&gt;</code>) and the drifted characters' canonical portraits (<code>&lt;Picture 2&gt;..&lt;Picture m&gt;</code>), with an explicit prompt instructing the model to preserve all other characters while restoring facial geometry and 35mm skin texture on the targets. A strict hill-climb guard rejects any candidate whose composite RSI does not exceed the incumbent.
+  </p>
+  <p>
+    <b>Proposed Loop — Surgical Face-Crop Masked RSI (Iteration 4):</b> Rather than passing the entire 6-person scene back through global denoising, we decouple the optimization problem spatially—one character at a time. For each drifted subject <em>c</em> with detected bounding box <em>B<sub>c</sub> = (x<sub>1</sub>, y<sub>1</sub>, x<sub>2</sub>, y<sub>2</sub>)</em>:
+  </p>
+  <p>
+    1. <b>Context-Preserving 2.2&times; Crop:</b> Extract a square patch centered on <em>B<sub>c</sub></em> scaled by 2.2&times; (clamped to frame bounds), capturing hair, neck, collar, and local ambient lighting while giving the face ~4&times; higher effective pixel resolution (768&times;768).<br/>
+    2. <b>Isolated Two-Image Conditioning:</b> Condition the generator exclusively on <code>&lt;Picture 1&gt;</code> (the 2.2&times; drifted crop) and <code>&lt;Picture 2&gt;</code> (character <em>c</em>'s canonical portrait), matching exact head pose, expression, and warm café lighting while restoring canonical craniofacial structure and iris catchlights.<br/>
+    3. <b>Feathered-Elliptical Alpha Blending &amp; Monotonic Gate:</b> Resize the repaired patch back to the original crop dimensions, composite it into a trial frame using a smooth Gaussian-feathered elliptical mask centered on the face interior, and re-run <code>vanalysis</code> on the full composite. The patch is committed <em>if and only if</em> character <em>c</em>'s FaceNet cosine strictly increases and no other character regresses.
+  </p>
+</div>
+
+<div class="algo-box">
+  <div class="algo-title">Algorithm 1 — Surgical Face-Crop Masked Recursive Self-Improvement (RSI)</div>
+  <pre class="algo-code">Input:  Initial ensemble frame I_0, canonical gallery G = {P_1..P_K}, threshold tau = 0.65
+Output: Verified ensemble frame I* with strictly monotonic identity improvement
+
+1:  E_G &larr; { FaceNet512(P_c) for c = 1..K }
+2:  I*  &larr; I_0;   M* &larr; Evaluate5Signals(I*, E_G)
+3:  targets &larr; sort({ c : M*.per_char[c].cos &lt; tau }, ascending by cos)
+4:  for each character c in targets do
+5:      B_c   &larr; M*.per_char[c].box
+6:      C_in  &larr; CropSquare(I*, center=Center(B_c), scale=2.2 * max(W(B_c), H(B_c)))
+7:      C_out &larr; GenerateEdit(pic1=C_in, pic2=P_c, res=768x768,
+8:                           prompt="Restore &lt;Picture 2&gt; facial identity into &lt;Picture 1&gt; pose &amp; lighting")
+9:      I_try &larr; FeatherEllipseBlend(base=I*, patch=Resize(C_out, Size(C_in)), box=B_c)
+10:     M_try &larr; Evaluate5Signals(I_try, E_G)
+11:     if M_try.per_char[c].cos &gt; M*.per_char[c].cos and M_try.composite &gt; M*.composite then
+12:         I* &larr; I_try;   M* &larr; M_try          // Strict monotonic commit
+13:     end if
+14: end for
+15: return I*, M*</pre>
+</div>
+
+<h2>5. Experimental Results &amp; Ablation Analysis</h2>
+<p>
+  Table 2 reports the complete quantitative log across all five iterations on the 6-person coffee-shop ensemble stress test. All metrics were recorded directly by <code>vanalysis</code> and logged to <code>rsi_history.json</code>.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Iter</th>
+      <th>Refinement Strategy</th>
+      <th>Decision</th>
+      <th class="num">RSI</th>
+      <th class="num">Mean ID</th>
+      <th class="num">Min ID</th>
+      <th class="num">Min Margin</th>
+      <th class="num">Sharp</th>
+      <th class="num">LAB Color</th>
+      <th class="num">Pass (&ge;0.60)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>0</b></td>
+      <td>Uncorrected 6-person baseline</td>
+      <td>Baseline</td>
+      <td class="num">65.94</td>
+      <td class="num">0.569</td>
+      <td class="num">0.411</td>
+      <td class="num">+0.326</td>
+      <td class="num">1.000</td>
+      <td class="num">0.822</td>
+      <td class="num tag-warn">2 / 6</td>
+    </tr>
+    <tr>
+      <td><b>1</b></td>
+      <td>Full-frame H3 repair (Sam, Mateo, Riya)</td>
+      <td class="tag-fail">Rejected</td>
+      <td class="num">56.87</td>
+      <td class="num">0.512</td>
+      <td class="num">0.353</td>
+      <td class="num">+0.148</td>
+      <td class="num">0.991</td>
+      <td class="num">0.803</td>
+      <td class="num tag-fail">2 / 6</td>
+    </tr>
+    <tr>
+      <td><b>2</b></td>
+      <td>Full-frame H3 repair (retry, seed 2)</td>
+      <td class="tag-fail">Rejected</td>
+      <td class="num">65.02</td>
+      <td class="num">0.563</td>
+      <td class="num">0.435</td>
+      <td class="num">+0.304</td>
+      <td class="num">0.946</td>
+      <td class="num">0.807</td>
+      <td class="num tag-fail">2 / 6</td>
+    </tr>
+    <tr>
+      <td><b>3</b></td>
+      <td>Full-frame H3 repair (retry, seed 3)</td>
+      <td class="tag-fail">Rejected</td>
+      <td class="num">59.83</td>
+      <td class="num">0.498</td>
+      <td class="num">0.349</td>
+      <td class="num">+0.269</td>
+      <td class="num">1.000</td>
+      <td class="num">0.811</td>
+      <td class="num tag-fail">1 / 6</td>
+    </tr>
+    <tr class="row-highlight">
+      <td><b>4</b></td>
+      <td>Surgical Face-Crop Masked RSI (4 patches)</td>
+      <td class="tag-pass">Accepted</td>
+      <td class="num tag-pass">79.55</td>
+      <td class="num tag-pass">0.729</td>
+      <td class="num tag-pass">0.677</td>
+      <td class="num tag-pass">+0.536</td>
+      <td class="num">1.000</td>
+      <td class="num">0.807</td>
+      <td class="num tag-pass">6 / 6</td>
+    </tr>
+  </tbody>
+</table>
+<div class="caption" style="margin-top:-6px; margin-bottom:10px;">
+  <b>Table 2. Quantitative RSI Iteration Log.</b> Three consecutive full-frame re-edit attempts (Iters 1&ndash;3) failed to beat the baseline and were automatically discarded by the hill-climb guard. Surgical Face-Crop Masked RSI (Iter 4) delivered a +13.61 composite gain and lifted the worst-case character identity from 0.411 to 0.677.
+</div>
+
+<!-- ===================== PAGE 4 ===================== -->
+
+
+<div class="figure">
+  <div class="figure-pair">
+    <!-- SVG Chart A: Iteration Trajectory -->
+    <div class="figure-frame" style="padding:10px 8px 6px;">
+      <svg viewBox="0 0 340 205" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <style>
+          .ax { stroke:#333; stroke-width:0.9; }
+          .gr { stroke:#e4e2dc; stroke-width:0.6; stroke-dasharray:2,2; }
+          .tl { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:8px; fill:#555; }
+          .tt { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:8.5px; font-weight:700; fill:#111; }
+          .vl { font-family:'DejaVu Sans Mono',monospace; font-size:7.2px; fill:#111; }
+        </style>
+        <text x="170" y="13" text-anchor="middle" class="tt">(a) Composite RSI Score Across Iterations</text>
+        <!-- Gridlines y: 50..85 -> y=165..30 (scale: 135px / 35 = 3.857 px/unit) -->
+        <line x1="38" y1="165" x2="322" y2="165" class="ax"/>
+        <line x1="38" y1="30" x2="38" y2="165" class="ax"/>
+        <line x1="38" y1="126.4" x2="322" y2="126.4" class="gr"/><text x="33" y="129" text-anchor="end" class="tl">60</text>
+        <line x1="38" y1="87.9" x2="322" y2="87.9" class="gr"/><text x="33" y="90.5" text-anchor="end" class="tl">70</text>
+        <line x1="38" y1="49.3" x2="322" y2="49.3" class="gr"/><text x="33" y="52" text-anchor="end" class="tl">80</text>
+        <text x="33" y="168" text-anchor="end" class="tl">50</text>
+        <!-- Baseline reference line at 65.94 -> y = 165 - (15.94*3.857) = 103.5 -->
+        <line x1="38" y1="103.5" x2="322" y2="103.5" stroke="#888" stroke-width="0.8" stroke-dasharray="4,3"/>
+        <text x="320" y="99.5" text-anchor="end" class="tl" style="font-size:6.8px;">Baseline 65.94</text>
+        <!-- Points: x = 65, 125, 185, 245, 305 -->
+        <!-- Iter0: 65.94 -> 103.5; Iter1: 56.87 -> 138.5; Iter2: 65.02 -> 107.1; Iter3: 59.83 -> 127.1; Iter4: 79.55 -> 51.0 -->
+        <polyline fill="none" stroke="#9b2c2c" stroke-width="1.5" points="65,103.5 125,138.5 185,107.1 245,127.1"/>
+        <line x1="65" y1="103.5" x2="305" y2="51.0" stroke="#1b5e3a" stroke-width="1.8" stroke-dasharray="3,2"/>
+        <circle cx="65" cy="103.5" r="3.5" fill="#141414"/>
+        <circle cx="125" cy="138.5" r="3.5" fill="#9b2c2c"/>
+        <circle cx="185" cy="107.1" r="3.5" fill="#9b2c2c"/>
+        <circle cx="245" cy="127.1" r="3.5" fill="#9b2c2c"/>
+        <circle cx="305" cy="51.0" r="4.2" fill="#1b5e3a"/>
+        <!-- Value labels -->
+        <text x="65" y="96" text-anchor="middle" class="vl">65.94</text>
+        <text x="125" y="150" text-anchor="middle" class="vl" fill="#9b2c2c">56.87</text>
+        <text x="185" y="119" text-anchor="middle" class="vl" fill="#9b2c2c">65.02</text>
+        <text x="245" y="139" text-anchor="middle" class="vl" fill="#9b2c2c">59.83</text>
+        <text x="305" y="42" text-anchor="middle" class="vl" style="font-weight:700;" fill="#1b5e3a">79.55</text>
+        <!-- X labels -->
+        <text x="65" y="178" text-anchor="middle" class="tl">Iter 0</text>
+        <text x="65" y="187" text-anchor="middle" class="tl" style="font-size:6.6px;">Baseline</text>
+        <text x="125" y="178" text-anchor="middle" class="tl">Iter 1</text>
+        <text x="125" y="187" text-anchor="middle" class="tl" style="font-size:6.6px;">Full-Frame</text>
+        <text x="185" y="178" text-anchor="middle" class="tl">Iter 2</text>
+        <text x="185" y="187" text-anchor="middle" class="tl" style="font-size:6.6px;">Full-Frame</text>
+        <text x="245" y="178" text-anchor="middle" class="tl">Iter 3</text>
+        <text x="245" y="187" text-anchor="middle" class="tl" style="font-size:6.6px;">Full-Frame</text>
+        <text x="305" y="178" text-anchor="middle" class="tl" style="font-weight:700;fill:#1b5e3a;">Iter 4</text>
+        <text x="305" y="187" text-anchor="middle" class="tl" style="font-size:6.6px;fill:#1b5e3a;">Surgical</text>
+        <!-- Legend -->
+        <circle cx="62" cy="198" r="2.6" fill="#9b2c2c"/><text x="68" y="200.5" class="tl" style="font-size:6.8px;">Full-frame (rejected)</text>
+        <circle cx="176" cy="198" r="2.6" fill="#1b5e3a"/><text x="182" y="200.5" class="tl" style="font-size:6.8px;">Surgical Masked RSI (accepted)</text>
+      </svg>
+    </div>
+
+    <!-- SVG Chart B: Per-Character Grouped Bars -->
+    <div class="figure-frame" style="padding:10px 8px 6px;">
+      <svg viewBox="0 0 340 205" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+        <style>
+          .ax2 { stroke:#333; stroke-width:0.9; }
+          .gr2 { stroke:#e4e2dc; stroke-width:0.6; stroke-dasharray:2,2; }
+          .tl2 { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:7.6px; fill:#555; }
+          .tt2 { font-family:'Helvetica Neue',Helvetica,Arial,sans-serif; font-size:8.5px; font-weight:700; fill:#111; }
+        </style>
+        <text x="170" y="13" text-anchor="middle" class="tt2">(b) Per-Character FaceNet Cosine (0.0 &ndash; 1.0)</text>
+        <!-- y: 0.2..0.9 -> y=165..30 (scale: 135 / 0.7 = 192.86 px/unit) -->
+        <line x1="34" y1="165" x2="326" y2="165" class="ax2"/>
+        <line x1="34" y1="30" x2="34" y2="165" class="ax2"/>
+        <line x1="34" y1="126.4" x2="326" y2="126.4" class="gr2"/><text x="30" y="129" text-anchor="end" class="tl2">0.4</text>
+        <line x1="34" y1="87.9" x2="326" y2="87.9" class="gr2"/><text x="30" y="90.5" text-anchor="end" class="tl2">0.6</text>
+        <line x1="34" y1="49.3" x2="326" y2="49.3" class="gr2"/><text x="30" y="52" text-anchor="end" class="tl2">0.8</text>
+        <text x="30" y="168" text-anchor="end" class="tl2">0.2</text>
+        <!-- Pass threshold 0.60 at y=87.9 -->
+        <line x1="34" y1="87.9" x2="326" y2="87.9" stroke="#1b5e3a" stroke-width="0.9" stroke-dasharray="4,2"/>
+        <rect x="275" y="21" width="51" height="11" fill="#ffffff" opacity="0.9"/>
+        <line x1="276" y1="26.5" x2="286" y2="26.5" stroke="#1b5e3a" stroke-width="0.9" stroke-dasharray="3,2"/>
+        <text x="289" y="29" text-anchor="start" class="tl2" style="font-size:6.4px;fill:#1b5e3a;">Pass &ge; 0.60</text>
+        <!-- 6 groups: x centers at 58, 106, 154, 202, 250, 298; bar width 11, gap 2 -->
+        <!-- Sam: Base 0.411(124.3), Full2 0.532(101.0), Surg 0.788(51.6) -->
+        <rect x="41" y="124.3" width="10" height="40.7" fill="#8b929a"/>
+        <rect x="53" y="101.0" width="10" height="64.0" fill="#b86b6b"/>
+        <rect x="65" y="51.6" width="10" height="113.4" fill="#1b5e3a"/>
+        <text x="58" y="178" text-anchor="middle" class="tl2">Sam</text>
+        <!-- Mateo: Base 0.465(113.9), Full2 0.492(108.7), Surg 0.723(64.1) -->
+        <rect x="89" y="113.9" width="10" height="51.1" fill="#8b929a"/>
+        <rect x="101" y="108.7" width="10" height="56.3" fill="#b86b6b"/>
+        <rect x="113" y="64.1" width="10" height="100.9" fill="#1b5e3a"/>
+        <text x="106" y="178" text-anchor="middle" class="tl2">Mateo</text>
+        <!-- Riya: Base 0.532(101.0), Full2 0.666(75.1), Surg 0.762(56.6) -->
+        <rect x="137" y="101.0" width="10" height="64.0" fill="#8b929a"/>
+        <rect x="149" y="75.1" width="10" height="89.9" fill="#b86b6b"/>
+        <rect x="161" y="56.6" width="10" height="108.4" fill="#1b5e3a"/>
+        <text x="154" y="178" text-anchor="middle" class="tl2">Riya</text>
+        <!-- Chloe: Base 0.592(89.4), Full2 0.435(119.7), Surg 0.688(70.9) -->
+        <rect x="185" y="89.4" width="10" height="75.6" fill="#8b929a"/>
+        <rect x="197" y="119.7" width="10" height="45.3" fill="#b86b6b"/>
+        <rect x="209" y="70.9" width="10" height="94.1" fill="#1b5e3a"/>
+        <text x="202" y="178" text-anchor="middle" class="tl2">Chloe</text>
+        <!-- Zara: Base 0.736(61.6), Full2 0.561(95.4), Surg 0.736(61.6) -->
+        <rect x="233" y="61.6" width="10" height="103.4" fill="#8b929a"/>
+        <rect x="245" y="95.4" width="10" height="69.6" fill="#b86b6b"/>
+        <rect x="257" y="61.6" width="10" height="103.4" fill="#1b5e3a"/>
+        <text x="250" y="178" text-anchor="middle" class="tl2">Zara</text>
+        <!-- Liam: Base 0.677(73.0), Full2 0.694(69.7), Surg 0.677(73.0) -->
+        <rect x="281" y="73.0" width="10" height="92.0" fill="#8b929a"/>
+        <rect x="293" y="69.7" width="10" height="95.3" fill="#b86b6b"/>
+        <rect x="305" y="73.0" width="10" height="92.0" fill="#1b5e3a"/>
+        <text x="298" y="178" text-anchor="middle" class="tl2">Liam</text>
+        <!-- Legend -->
+        <rect x="44" y="191" width="8" height="7" fill="#8b929a"/><text x="55" y="197.5" class="tl2" style="font-size:6.8px;">Baseline (Iter 0)</text>
+        <rect x="130" y="191" width="8" height="7" fill="#b86b6b"/><text x="141" y="197.5" class="tl2" style="font-size:6.8px;">Best Full-Frame (Iter 2)</text>
+        <rect x="236" y="191" width="8" height="7" fill="#1b5e3a"/><text x="247" y="197.5" class="tl2" style="font-size:6.8px;">Surgical RSI (Iter 4)</text>
+      </svg>
+    </div>
+  </div>
+  <div class="caption">
+    <b>Figure 3. Quantitative ablation of full-frame re-editing vs. Surgical Face-Crop Masked RSI.</b> (a) Full-frame iterations oscillate below the baseline due to cross-subject coupling, whereas surgical cropping leaps monotonically to 79.55. (b) Look closely at Chloe and Zara in Iter 2 (muted brick bars): while Iter 2 improved Sam (+0.121) and Riya (+0.134), it simultaneously caused Chloe (&minus;0.157) and Zara (&minus;0.175) to collapse. Surgical RSI lifts all four drifted subjects cleanly above 0.68 while holding Zara and Liam invariant.
+  </div>
+</div>
+
+<h2>6. Per-Character Visual &amp; Diagnostic Audit</h2>
+<p>
+  Figure 4 inspects the four surgically repaired characters at close crop resolution alongside their canonical reference portraits. In each case, the 768&times;768 isolated repair recovers defining craniofacial proportions (Sam's sharp jawline and sleek eye fold, Mateo's brow ridge and olive-bronze scruff, Riya's cheekbone structure and dark-amber eyes, Chloe's freckled bridge and thin round gold frames) while seamlessly matching the warm café key light of the original wide shot.
+</p>
+
+<div class="figure">
+  <div class="crop-grid">
+    <div class="crop-col">
+      <div class="crop-col-hdr"><span>Sam</span><span class="tag-pass">+0.377</span></div>
+      <div class="crop-trio">
+        <div><img src="print_jpg/f5_sam.jpg" alt="Sam ref"/><div class="crop-trio-lbl">Ref</div></div>
+        <div><img src="print_jpg/crop_sam_in.jpg" alt="Sam base"/><div class="crop-trio-lbl">Base</div></div>
+        <div><img src="print_jpg/crop_sam_out.jpg" alt="Sam rsi"/><div class="crop-trio-lbl">RSI</div></div>
+      </div>
+      <div class="crop-stats">
+        cos:    0.411 &rarr; <b>0.788</b><br/>
+        margin: +0.343 &rarr; <b>+0.731</b><br/>
+        lapVar: 418.9 &rarr; 455.2<br/>
+        LAB:    0.601 &rarr; 0.663
+      </div>
+    </div>
+    <div class="crop-col">
+      <div class="crop-col-hdr"><span>Mateo</span><span class="tag-pass">+0.258</span></div>
+      <div class="crop-trio">
+        <div><img src="print_jpg/f4_mateo.jpg" alt="Mateo ref"/><div class="crop-trio-lbl">Ref</div></div>
+        <div><img src="print_jpg/crop_mateo_in.jpg" alt="Mateo base"/><div class="crop-trio-lbl">Base</div></div>
+        <div><img src="print_jpg/crop_mateo_out.jpg" alt="Mateo rsi"/><div class="crop-trio-lbl">RSI</div></div>
+      </div>
+      <div class="crop-stats">
+        cos:    0.465 &rarr; <b>0.723</b><br/>
+        margin: +0.344 &rarr; <b>+0.577</b><br/>
+        lapVar: 260.9 &rarr; 300.2<br/>
+        LAB:    0.815 &rarr; 0.817
+      </div>
+    </div>
+    <div class="crop-col">
+      <div class="crop-col-hdr"><span>Riya</span><span class="tag-pass">+0.230</span></div>
+      <div class="crop-trio">
+        <div><img src="print_jpg/f1_riya.jpg" alt="Riya ref"/><div class="crop-trio-lbl">Ref</div></div>
+        <div><img src="print_jpg/crop_riya_in.jpg" alt="Riya base"/><div class="crop-trio-lbl">Base</div></div>
+        <div><img src="print_jpg/crop_riya_out.jpg" alt="Riya rsi"/><div class="crop-trio-lbl">RSI</div></div>
+      </div>
+      <div class="crop-stats">
+        cos:    0.532 &rarr; <b>0.762</b><br/>
+        margin: +0.326 &rarr; <b>+0.536</b><br/>
+        lapVar: 354.5 &rarr; 402.7<br/>
+        LAB:    0.949 &rarr; 0.878
+      </div>
+    </div>
+    <div class="crop-col">
+      <div class="crop-col-hdr"><span>Chloe</span><span class="tag-pass">+0.096</span></div>
+      <div class="crop-trio">
+        <div><img src="print_jpg/f2_chloe.jpg" alt="Chloe ref"/><div class="crop-trio-lbl">Ref</div></div>
+        <div><img src="print_jpg/crop_chloe_in.jpg" alt="Chloe base"/><div class="crop-trio-lbl">Base</div></div>
+        <div><img src="print_jpg/crop_chloe_out.jpg" alt="Chloe rsi"/><div class="crop-trio-lbl">RSI</div></div>
+      </div>
+      <div class="crop-stats">
+        cos:    0.592 &rarr; <b>0.688</b><br/>
+        margin: +0.406 &rarr; <b>+0.689</b><br/>
+        lapVar: 483.9 &rarr; 370.5<br/>
+        LAB:    0.797 &rarr; 0.717
+      </div>
+    </div>
+  </div>
+  <div class="caption">
+    <b>Figure 4. Zoomed per-character identity restoration audit (Canonical Reference | Drifted Baseline Crop | Surgical RSI Repaired Crop).</b> All four repaired subjects exhibit substantial FaceNet cosine and swap-margin gains while preserving scene lighting, gaze direction, and natural 35mm skin texture.
+  </div>
+</div>
+
+<!-- ===================== PAGE 5 ===================== -->
+
+
+<div class="figure">
+  <div class="figure-pair">
+    <div class="figure-frame">
+      <img src="print_jpg/iter_0_annot.jpg" alt="Baseline FaceNet diagnostic overlay" />
+      <div class="subcap">(a) Baseline FaceNet Overlay (Iter 0) — 2 Green · 2 Yellow · 2 Red</div>
+    </div>
+    <div class="figure-frame">
+      <img src="print_jpg/iter_4_surgical_annot.jpg" alt="Surgical RSI FaceNet diagnostic overlay" />
+      <div class="subcap">(b) Surgical Masked RSI Overlay (Iter 4) — 6/6 Green Pass (&ge; 0.677)</div>
+    </div>
+  </div>
+  <div class="caption">
+    <b>Figure 5. <code>vanalysis</code> FaceNet 512-D bounding-box verification overlays.</b> Threshold bands: Green (&ge;0.60 pass), Yellow (0.48&ndash;0.60 marginal), Red (&lt;0.48 fail). Note that untouched subjects Zara (0.736) and Liam (0.677) retain identical bounding boxes and embeddings to three decimal places.
+  </div>
+</div>
+
+<h2>7. Discussion &amp; Production Pipeline Integration</h2>
+<div class="two-col">
+  <h3>Why Collateral Drift Occurs in Full-Frame Edits</h3>
+  <p>
+    In multi-reference diffusion transformers, reference-image tokens compete for cross-attention weights across the entire spatial grid. When a full-frame re-edit prompt highlights three drifted characters, attention shifts toward their reference portraits at the expense of unmentioned or lower-priority subjects, perturbing the latent trajectories of already-converged faces. Surgical Face-Crop Masked RSI eliminates this coupling completely: each edit operates on a 2-image conditioning problem (one crop, one canonical portrait) inside a spatially bounded elliptical mask, turning a coupled <em>N</em>-body optimization into <em>N</em> independent, strictly monotonic hill climbs.
+  </p>
+
+  <h3>Wiring into Video Production (CineMatrix)</h3>
+  <p>
+    In image-to-video pipelines (such as MiniMax-H3 first-last-frame-to-video), keyframe identity fidelity is the primary determinant of temporal character consistency. Integrating Surgical Face-Crop Masked RSI as a <strong>pre-video keyframe gate</strong> ensures every starting and ending keyframe enters video synthesis with verified 6/6 identity lock. Furthermore, the same <code>vanalysis</code> 5-signal evaluator can sample <em>T</em> keyframes from every rendered video clip to detect mid-shot identity drift and trigger automated shot retry or keyframe re-anchoring when <em>ID<sub>min</sub></em> drops below threshold.
+  </p>
+
+  <h3>Limitations &amp; Future Work</h3>
+  <p>
+    <b>1. Extreme Profile Poses:</b> Single-view frontal canonical portraits yield lower cosine scores under &gt;60&deg; profile yaw; storing multi-angle turnaround embeddings (front, 3/4 left, 3/4 right) in the canonical gallery resolves pose sensitivity.<br/>
+    <b>2. Embedding Ensemble:</b> Combining FaceNet (VGGFace2) with ArcFace/InsightFace (Glint360K) reduces single-backbone bias and hardens the gate against adversarial texture overfitting.<br/>
+    <b>3. Multi-Band Blending:</b> Replacing single-sigma elliptical feathering with two-band Laplacian pyramid or Poisson seamless cloning further eliminates subtle color-temperature seams under harsh colored rim lights.
+  </p>
+</div>
+
+<h2>8. Conclusion</h2>
+<p>
+  We demonstrated that combining <strong>6-Axis Orthogonal Ensemble Casting</strong> with <strong>Surgical Face-Crop Masked RSI</strong> resolves the multi-character identity drift bottleneck in diffusion ensembles. Whereas naive full-frame iterative re-editing failed across three consecutive attempts due to collateral drift coupling, isolated 2.2&times; face-crop restoration with a strict FaceNet 512-D monotonic acceptance guard elevated a 6-character ensemble from <strong>65.94 to 79.55 (+13.61)</strong>, lifted the worst-case identity floor from <strong>0.411 to 0.677</strong>, and achieved a <strong>6/6 verified pass rate</strong> with zero regression on untouched characters.
+</p>
+
+<h2>References</h2>
+<ol class="refs">
+  <li>Schroff, F., Kalenichenko, D., &amp; Philbin, J. (2015). <i>FaceNet: A Unified Embedding for Face Recognition and Clustering.</i> Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 815&ndash;823.</li>
+  <li>Zhang, K., Zhang, Z., Li, Z., &amp; Qiao, Y. (2016). <i>Joint Face Detection and Alignment Using Multitask Cascaded Convolutional Networks (MTCNN).</i> IEEE Signal Processing Letters, 23(10), 1499&ndash;1503.</li>
+  <li>Cao, Q., Shen, L., Xie, W., Parkhi, O. M., &amp; Zisserman, A. (2018). <i>VGGFace2: A Dataset for Recognising Faces Across Pose and Age.</i> IEEE International Conference on Automatic Face &amp; Gesture Recognition (FG).</li>
+  <li>Kuhn, H. W. (1955). <i>The Hungarian Method for the Assignment Problem.</i> Naval Research Logistics Quarterly, 2(1&ndash;2), 83&ndash;97.</li>
+  <li>Valentine, T. (1991). <i>A Unified Account of the Effects of Distinctiveness, Inversion, and Race in Face Recognition.</i> Quarterly Journal of Experimental Psychology, 43A(2), 161&ndash;204.</li>
+  <li>Pech-Pacheco, J. L., Crist&oacute;bal, G., Chamorro-Mart&iacute;nez, J., &amp; Fern&aacute;ndez-Valdivia, J. (2000). <i>Diatom Autofocusing in Brightfield Microscopy: A Comparative Study (Laplacian Variance Sharpness).</i> ICPR.</li>
+</ol>
+
+</body>
+</html>

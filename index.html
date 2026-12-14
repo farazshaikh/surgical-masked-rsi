@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Surgical Face-Crop Masked RSI — Research Demo</title>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --surface-tint: #f4f3ef;
+    --ink: #141414;
+    --ink-2: #4a4a48;
+    --ink-3: #6e6d68;
+    --rule: #d8d6d0;
+    --rule-strong: #141414;
+    --pass: #1b5e3a;
+    --pass-bg: #eef5f0;
+    --warn: #8a5a00;
+    --warn-bg: #faf4e6;
+    --fail: #9b2c2c;
+    --fail-bg: #f9eded;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 36px 28px 88px;
+  }
+
+  /* Editorial Header */
+  header {
+    border-top: 2px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule);
+    padding: 20px 0 18px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .kicker {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  .subtitle {
+    font-size: 14px;
+    color: var(--ink-2);
+    max-width: 780px;
+    margin: 0;
+  }
+  .actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--rule-strong);
+    color: var(--surface);
+    background: var(--ink);
+    transition: opacity 0.15s ease;
+  }
+  .btn:hover { opacity: 0.85; }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--rule);
+  }
+  .btn-secondary:hover { border-color: var(--ink); opacity: 1; }
+
+  /* KPI Strip */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border-top: 1px solid var(--rule-strong);
+    border-bottom: 1px solid var(--rule-strong);
+    background: var(--surface);
+    margin-bottom: 34px;
+  }
+  .kpi {
+    padding: 14px 16px;
+    border-right: 1px solid var(--rule);
+  }
+  .kpi:last-child { border-right: none; }
+  .kpi-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 4px;
+  }
+  .kpi-value {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-delta {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pass);
+    margin-top: 2px;
+  }
+
+  /* Section Headings */
+  section { margin-bottom: 40px; }
+  h2 {
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+  }
+  .sec-note {
+    font-size: 13px;
+    color: var(--ink-2);
+    margin: 0 0 16px;
+  }
+
+  /* 6 Canonical Portraits Grid */
+  .cast-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+  }
+  .cast-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+  }
+  .cast-card img {
+    width: 100%;
+    aspect-ratio: 832 / 1152;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 9px;
+    border: 1px solid #eceae4;
+  }
+  .cast-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .cast-traits {
+    font-size: 11.5px;
+    color: var(--ink-2);
+    line-height: 1.38;
+    margin-bottom: 8px;
+    flex: 1;
+  }
+  .cast-score {
+    border-top: 1px solid var(--rule);
+    padding-top: 6px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ink-2);
+  }
+  .cast-score b { color: var(--pass); }
+
+  /* Surgical Crop Audit Grid */
+  .crop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  .crop-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 12px;
+  }
+  .crop-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .crop-hdr strong { font-size: 14px; }
+  .crop-gain {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--pass);
+  }
+  .crop-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 9px;
+  }
+  .crop-trio img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    border: 1px solid var(--rule);
+  }
+  .crop-trio span {
+    display: block;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-top: 4px;
+  }
+  .crop-meta {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--ink-2);
+    line-height: 1.5;
+  }
+  .crop-meta b { color: var(--ink); }
+
+  /* Iteration Cards */
+  .iter {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 18px 20px;
+    margin-bottom: 20px;
+  }
+  .iter.winner {
+    border-color: var(--pass);
+    border-left-width: 4px;
+  }
+  .iter-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+  }
+  .iter-title {
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .iter-badges {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 12px;
+  }
+  .status {
+    padding: 3px 8px;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border: 1px solid transparent;
+  }
+  .status.acc { color: var(--pass); background: var(--pass-bg); border-color: #c2decb; }
+  .status.rej { color: var(--fail); background: var(--fail-bg); border-color: #e4c4c4; }
+  .status.base { color: var(--ink-2); background: var(--surface-tint); border-color: var(--rule); }
+  .score-box {
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--surface-tint);
+    border: 1px solid var(--rule);
+    padding: 3px 9px;
+  }
+  .metrics-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    font-size: 12.5px;
+    color: var(--ink-2);
+    margin-bottom: 10px;
+  }
+  .metrics-row b {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    color: var(--ink);
+  }
+  .char-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .pill {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border: 1px solid var(--rule);
+  }
+  .pill.ok { color: var(--pass); background: var(--pass-bg); border-color: #c7e0cf; }
+  .pill.warn { color: var(--warn); background: var(--warn-bg); border-color: #e6d5ad; }
+  .pill.bad { color: var(--fail); background: var(--fail-bg); border-color: #e4c4c4; }
+
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .fig-lbl {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .pair img {
+    width: 100%;
+    display: block;
+    border: 1px solid var(--rule);
+  }
+
+  /* Progression Video Showcase */
+  .video-card {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    padding: 14px;
+  }
+  .video-card video {
+    width: 100%;
+    display: block;
+    background: #f4f3ef;
+    border: 1px solid var(--rule);
+  }
+  .video-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 10px;
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+  .video-meta a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 16px;
+    margin-top: 32px;
+    font-size: 12px;
+    color: var(--ink-3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 1100px) {
+    .cast-grid { grid-template-columns: repeat(3, 1fr); }
+    .crop-grid { grid-template-columns: repeat(2, 1fr); }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .cast-grid, .crop-grid, .pair { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div>
+      <div class="kicker">CineMatrix &amp; VMonad Media Research · Live R&amp;D Ablation</div>
+      <h1>Surgical Face-Crop Masked RSI for Multi-Character Ensembles</h1>
+      <p class="subtitle">
+        Full-frame diffusion re-edits suffer from collateral drift coupling on untouched faces. Isolating drifted subjects into 2.2&times; crops and applying a strict <code>vanalysis</code> FaceNet 512-D monotonic gate achieves 6/6 verified identity lock with zero regression.
+      </p>
+    </div>
+    <div class="actions">
+      <a class="btn" href="rsi_demo/surgical_masked_rsi_paper.pdf" target="_blank">Download Research PDF (6 pp.)</a>
+      <a class="btn btn-secondary" href="rsi_demo/rsi_progression.mp4" download>Download Video (MP4)</a>
+      <a class="btn btn-secondary" href="rsi_demo/paper.html" target="_blank">Read Paper (HTML)</a>
+    </div>
+  </header>
+
+  <div class="kpi-strip">
+    <div class="kpi">
+      <div class="kpi-label">Composite RSI Score</div>
+      <div class="kpi-value">65.94 &rarr; 79.55</div>
+      <div class="kpi-delta">+13.61 points</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Mean FaceNet 512-D ID</div>
+      <div class="kpi-value">0.569 &rarr; 0.729</div>
+      <div class="kpi-delta">+0.160 cosine</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Worst-Case Character ID</div>
+      <div class="kpi-value">0.411 &rarr; 0.677</div>
+      <div class="kpi-delta">+0.266 floor lift</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Min Inter-Cast Swap Margin</div>
+      <div class="kpi-value">+0.326 &rarr; +0.536</div>
+      <div class="kpi-delta">+0.210 separability</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Verified Cast Pass (&ge;0.60)</div>
+      <div class="kpi-value">2 / 6 &rarr; 6 / 6</div>
+      <div class="kpi-delta">0.000 collateral drift</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: RSI PROGRESSION VIDEO -->
+  <section>
+    <h2>1. RSI Progression Video (6-Portrait Top Strip &middot; Image &rarr; Embedding Score &rarr; Image)</h2>
+    <p class="sec-note">
+      1080p 30fps editorial walkthrough across all 5 iterations: all 6 canonical reference portraits with live FaceNet 512-D score bars across the top, cycling through clean generated frame &rarr; embedding score overlay &rarr; clean verified frame per iteration, ending with a Before/After split-wipe.
+    </p>
+    <div class="video-card">
+      <video controls playsinline preload="metadata" src="rsi_demo/rsi_progression.mp4"></video>
+      <div class="video-meta">
+        <span>1920&times;1080 &middot; 30 fps &middot; H.264 Main L4.0 &middot; 35.0s &middot; 4.3 MB</span>
+        <a href="rsi_demo/rsi_progression.mp4" target="_blank">Open direct MP4</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 6 ORIGINAL CANONICAL PORTRAITS -->
+  <section>
+    <h2>2. Canonical Character Reference Portraits (6-Axis Orthogonal Cast)</h2>
+    <p class="sec-note">
+      Original 832&times;1152 unit-still reference portraits used as the ground-truth FaceNet 512-D gallery. Zero overlap on hair silhouette, skin luminance, eyewear/beard anchor, or wardrobe hue.
+    </p>
+    <div class="cast-grid">
+      <div class="cast-card">
+        <img src="sitcom_cast/f1_riya.png" alt="Riya canonical portrait" />
+        <div class="cast-name">1. Riya (27)</div>
+        <div class="cast-traits">Indian · Caramel skin · Voluminous dark-chocolate curls · Dark-amber eyes · Forest-green corduroy</div>
+        <div class="cast-score"><span>0.532 &rarr;</span><b>0.762</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f2_chloe.png" alt="Chloe canonical portrait" />
+        <div class="cast-name">2. Chloe (26)</div>
+        <div class="cast-traits">Fair freckled skin · Bright copper-red waves · Thin round gold glasses · Mustard knit sweater</div>
+        <div class="cast-score"><span>0.592 &rarr;</span><b>0.688</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f3_zara.png" alt="Zara canonical portrait" />
+        <div class="cast-name">3. Zara (28)</div>
+        <div class="cast-traits">Black · Deep espresso skin · Long micro-braids with gold cuffs · Deep burgundy blazer</div>
+        <div class="cast-score"><span>0.736 &rarr;</span><b>0.736</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f4_mateo.png" alt="Mateo canonical portrait" />
+        <div class="cast-name">4. Mateo (29)</div>
+        <div class="cast-traits">Latino · Sun-tanned bronze-olive · Thick dark waves · Light 2-day scruff · Terracotta linen</div>
+        <div class="cast-score"><span>0.465 &rarr;</span><b>0.723</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f5_sam.png" alt="Sam canonical portrait" />
+        <div class="cast-name">5. Sam (28)</div>
+        <div class="cast-traits">East-Asian · Sharp clean-shaven jaw · Sleek jet-black two-block · Deadpan smirk · Cobalt bomber</div>
+        <div class="cast-score"><span>0.411 &rarr;</span><b>0.788</b></div>
+      </div>
+      <div class="cast-card">
+        <img src="sitcom_cast/f6_liam.png" alt="Liam canonical portrait" />
+        <div class="cast-name">6. Liam (30)</div>
+        <div class="cast-traits">Tousled golden-blonde hair · Full trimmed beard · Bright blue eyes · Vintage indigo denim</div>
+        <div class="cast-score"><span>0.677 &rarr;</span><b>0.677</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: SURGICAL FACE-CROP AUDIT -->
+  <section>
+    <h2>3. Surgical Face-Crop Repair Audit (Reference &middot; Baseline Crop &middot; Repaired Crop)</h2>
+    <p class="sec-note">
+      Each character scoring below 0.65 in the baseline composite was cropped at 2.2&times; bounding-box scale, restored at 768&times;768 against their canonical portrait, and feathered back only upon strictly increasing FaceNet cosine similarity.
+    </p>
+    <div class="crop-grid">
+      <div class="crop-card">
+        <div class="crop-hdr"><strong>Sam</strong><span class="crop-gain">+0.377 cos</span></div>
+        <div class="crop-trio">
+          <div><img src="sitcom_cast/f5_sam.png" alt="Sam Ref"/><span>Ref</span></div>
+          <div><img src="rsi_demo/crop_sam_in.png" alt="Sam Base"/><span>Base</span></div>
+          <div><img src="rsi_demo/crop_sam_out.png" alt="Sam RSI"/><span>RSI</span></div>
+        </div>
+        <div class="crop-meta">
+          ID cos: 0.411 &rarr; <b>0.788</b><br/>
+          Margin: +0.343 &rarr; <b>+0.731</b><br/>
+          LapVar: 418.9 &rarr; 455.2 · LAB: 0.60 &rarr; 0.66
+        </div>
+      </div>
+      <div class="crop-card">
+        <div class="crop-hdr"><strong>Mateo</strong><span class="crop-gain">+0.258 cos</span></div>
+        <div class="crop-trio">
+          <div><img src="sitcom_cast/f4_mateo.png" alt="Mateo Ref"/><span>Ref</span></div>
+          <div><img src="rsi_demo/crop_mateo_in.png" alt="Mateo Base"/><span>Base</span></div>
+          <div><img src="rsi_demo/crop_mateo_out.png" alt="Mateo RSI"/><span>RSI</span></div>
+        </div>
+        <div class="crop-meta">
+          ID cos: 0.465 &rarr; <b>0.723</b><br/>
+          Margin: +0.344 &rarr; <b>+0.577</b><br/>
+          LapVar: 260.9 &rarr; 300.2 · LAB: 0.82 &rarr; 0.82
+        </div>
+      </div>
+      <div class="crop-card">
+        <div class="crop-hdr"><strong>Riya</strong><span class="crop-gain">+0.230 cos</span></div>
+        <div class="crop-trio">
+          <div><img src="sitcom_cast/f1_riya.png" alt="Riya Ref"/><span>Ref</span></div>
+          <div><img src="rsi_demo/crop_riya_in.png" alt="Riya Base"/><span>Base</span></div>
+          <div><img src="rsi_demo/crop_riya_out.png" alt="Riya RSI"/><span>RSI</span></div>
+        </div>
+        <div class="crop-meta">
+          ID cos: 0.532 &rarr; <b>0.762</b><br/>
+          Margin: +0.326 &rarr; <b>+0.536</b><br/>
+          LapVar: 354.5 &rarr; 402.7 · LAB: 0.95 &rarr; 0.88
+        </div>
+      </div>
+      <div class="crop-card">
+        <div class="crop-hdr"><strong>Chloe</strong><span class="crop-gain">+0.096 cos</span></div>
+        <div class="crop-trio">
+          <div><img src="sitcom_cast/f2_chloe.png" alt="Chloe Ref"/><span>Ref</span></div>
+          <div><img src="rsi_demo/crop_chloe_in.png" alt="Chloe Base"/><span>Base</span></div>
+          <div><img src="rsi_demo/crop_chloe_out.png" alt="Chloe RSI"/><span>RSI</span></div>
+        </div>
+        <div class="crop-meta">
+          ID cos: 0.592 &rarr; <b>0.688</b><br/>
+          Margin: +0.406 &rarr; <b>+0.689</b><br/>
+          LapVar: 483.9 &rarr; 370.5 · LAB: 0.80 &rarr; 0.72
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FULL ITERATION LOG -->
+  <section>
+    <h2>4. Complete RSI Iteration Log (Accepted Breakthrough vs. Baseline &amp; Rejected Full-Frame Runs)</h2>
+    <p class="sec-note">
+      Every candidate frame is evaluated by <code>vanalysis</code> (MTCNN + FaceNet 512-D VGGFace2). Iterations 1&ndash;3 illustrate collateral drift coupling during full-frame re-editing and were automatically discarded by the hill-climb guard.
+    </p>
+
+    <div class="iter winner">
+      <div class="iter-hdr">
+        <div class="iter-title"><b>Iteration 4</b> &mdash; Surgical Face-Crop Masked RSI (patched: Sam, Mateo, Riya, Chloe; Zara &amp; Liam untouched)</div>
+        <div class="iter-badges"><span class="status acc">Accepted</span><span class="score-box">RSI 79.55 / 100</span></div>
+      </div>
+      <div class="metrics-row">
+        <span>Mean FaceNet ID: <b>0.729</b></span>
+        <span>Min ID: <b>0.677</b></span>
+        <span>Min Swap Margin: <b>+0.536</b></span>
+        <span>Skin Sharpness: <b>1.00</b></span>
+        <span>LAB Color Lock: <b>0.81</b></span>
+        <span>DynRange: <b>1.00</b></span>
+      </div>
+      <div class="char-row">
+        <span class="pill ok">Riya: 0.762</span>
+        <span class="pill ok">Chloe: 0.688</span>
+        <span class="pill ok">Zara: 0.736</span>
+        <span class="pill ok">Mateo: 0.723</span>
+        <span class="pill ok">Sam: 0.788</span>
+        <span class="pill ok">Liam: 0.677</span>
+      </div>
+      <div class="pair">
+        <div><div class="fig-lbl">Generated Frame (Iter 4)</div><img src="rsi_demo/iter_4_surgical_rsi.png" alt="Iter 4 surgical RSI" /></div>
+        <div><div class="fig-lbl">vanalysis FaceNet Overlay (Green &ge;0.60 &middot; Yellow &ge;0.48 &middot; Red &lt;0.48)</div><img src="rsi_demo/iter_4_surgical_annot.png" alt="Iter 4 overlay" /></div>
+      </div>
+    </div>
+
+    <div class="iter">
+      <div class="iter-hdr">
+        <div class="iter-title"><b>Iteration 0</b> &mdash; Initial 6-person composite (uncorrected baseline)</div>
+        <div class="iter-badges"><span class="status base">Baseline</span><span class="score-box">RSI 65.94 / 100</span></div>
+      </div>
+      <div class="metrics-row">
+        <span>Mean FaceNet ID: <b>0.569</b></span>
+        <span>Min ID: <b>0.411</b></span>
+        <span>Min Swap Margin: <b>+0.326</b></span>
+        <span>Skin Sharpness: <b>1.00</b></span>
+        <span>LAB Color Lock: <b>0.82</b></span>
+        <span>DynRange: <b>1.00</b></span>
+      </div>
+      <div class="char-row">
+        <span class="pill warn">Riya: 0.532</span>
+        <span class="pill warn">Chloe: 0.592</span>
+        <span class="pill ok">Zara: 0.736</span>
+        <span class="pill bad">Mateo: 0.465</span>
+        <span class="pill bad">Sam: 0.411</span>
+        <span class="pill ok">Liam: 0.677</span>
+      </div>
+      <div class="pair">
+        <div><div class="fig-lbl">Generated Frame (Baseline)</div><img src="rsi_demo/iter_0_baseline.png" alt="Iter 0 baseline" /></div>
+        <div><div class="fig-lbl">vanalysis FaceNet Overlay</div><img src="rsi_demo/iter_0_annot.png" alt="Iter 0 overlay" /></div>
+      </div>
+    </div>
+
+    <div class="iter">
+      <div class="iter-hdr">
+        <div class="iter-title"><b>Iteration 2</b> &mdash; Best full-frame H3 repair attempt (Sam &amp; Riya improved, but Chloe &amp; Zara regressed)</div>
+        <div class="iter-badges"><span class="status rej">Rejected (Hill-Climb Guard)</span><span class="score-box">RSI 65.02 / 100</span></div>
+      </div>
+      <div class="metrics-row">
+        <span>Mean FaceNet ID: <b>0.563</b></span>
+        <span>Min ID: <b>0.435</b></span>
+        <span>Min Swap Margin: <b>+0.304</b></span>
+        <span>Skin Sharpness: <b>0.95</b></span>
+        <span>LAB Color Lock: <b>0.81</b></span>
+        <span>DynRange: <b>1.00</b></span>
+      </div>
+      <div class="char-row">
+        <span class="pill ok">Riya: 0.666</span>
+        <span class="pill bad">Chloe: 0.435</span>
+        <span class="pill warn">Zara: 0.561</span>
+        <span class="pill warn">Mateo: 0.492</span>
+        <span class="pill warn">Sam: 0.532</span>
+        <span class="pill ok">Liam: 0.694</span>
+      </div>
+      <div class="pair">
+        <div><div class="fig-lbl">Generated Frame (Iter 2)</div><img src="rsi_demo/iter_2_cand.png" alt="Iter 2 candidate" /></div>
+        <div><div class="fig-lbl">vanalysis FaceNet Overlay</div><img src="rsi_demo/iter_2_annot.png" alt="Iter 2 overlay" /></div>
+      </div>
+    </div>
+
+    <div class="iter">
+      <div class="iter-hdr">
+        <div class="iter-title"><b>Iteration 3</b> &mdash; Full-frame H3 repair retry (global identity degradation)</div>
+        <div class="iter-badges"><span class="status rej">Rejected (Hill-Climb Guard)</span><span class="score-box">RSI 59.83 / 100</span></div>
+      </div>
+      <div class="metrics-row">
+        <span>Mean FaceNet ID: <b>0.498</b></span>
+        <span>Min ID: <b>0.349</b></span>
+        <span>Min Swap Margin: <b>+0.269</b></span>
+        <span>Skin Sharpness: <b>1.00</b></span>
+        <span>LAB Color Lock: <b>0.81</b></span>
+        <span>DynRange: <b>1.00</b></span>
+      </div>
+      <div class="char-row">
+        <span class="pill warn">Riya: 0.482</span>
+        <span class="pill bad">Chloe: 0.460</span>
+        <span class="pill warn">Zara: 0.524</span>
+        <span class="pill bad">Mateo: 0.477</span>
+        <span class="pill bad">Sam: 0.349</span>
+        <span class="pill ok">Liam: 0.698</span>
+      </div>
+      <div class="pair">
+        <div><div class="fig-lbl">Generated Frame (Iter 3)</div><img src="rsi_demo/iter_3_cand.png" alt="Iter 3 candidate" /></div>
+        <div><div class="fig-lbl">vanalysis FaceNet Overlay</div><img src="rsi_demo/iter_3_annot.png" alt="Iter 3 overlay" /></div>
+      </div>
+    </div>
+
+    <div class="iter">
+      <div class="iter-hdr">
+        <div class="iter-title"><b>Iteration 1</b> &mdash; Initial full-frame H3 repair attempt (severe collateral drift on Chloe &amp; Zara)</div>
+        <div class="iter-badges"><span class="status rej">Rejected (Hill-Climb Guard)</span><span class="score-box">RSI 56.87 / 100</span></div>
+      </div>
+      <div class="metrics-row">
+        <span>Mean FaceNet ID: <b>0.512</b></span>
+        <span>Min ID: <b>0.353</b></span>
+        <span>Min Swap Margin: <b>+0.148</b></span>
+        <span>Skin Sharpness: <b>0.99</b></span>
+        <span>LAB Color Lock: <b>0.80</b></span>
+        <span>DynRange: <b>1.00</b></span>
+      </div>
+      <div class="char-row">
+        <span class="pill ok">Riya: 0.646</span>
+        <span class="pill bad">Chloe: 0.411</span>
+        <span class="pill warn">Zara: 0.539</span>
+        <span class="pill bad">Mateo: 0.447</span>
+        <span class="pill bad">Sam: 0.353</span>
+        <span class="pill ok">Liam: 0.678</span>
+      </div>
+      <div class="pair">
+        <div><div class="fig-lbl">Generated Frame (Iter 1)</div><img src="rsi_demo/iter_1_cand.png" alt="Iter 1 candidate" /></div>
+        <div><div class="fig-lbl">vanalysis FaceNet Overlay</div><img src="rsi_demo/iter_1_annot.png" alt="Iter 1 overlay" /></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>CineMatrix Applied Media R&amp;D &middot; Evaluator: <code>vanalysis</code> (MTCNN + InceptionResnetV1 VGGFace2 512-D)</span>
+    <span>Artifacts: <a href="rsi_demo/surgical_masked_rsi_paper.pdf" style="color:var(--ink);">surgical_masked_rsi_paper.pdf</a> &middot; <a href="rsi_demo/rsi_history.json" style="color:var(--ink);">rsi_history.json</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
