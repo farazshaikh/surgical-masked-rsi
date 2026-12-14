@@ -1,6 +1,7 @@
 # Surgical Face-Crop Masked RSI for Multi-Character Ensembles
 
-**Live Research Demo & Progression Video:** https://farazshaikh.github.io/surgical-masked-rsi/  
+**Live Research Demo & Progression Video (6-Char):** https://farazshaikh.github.io/surgical-masked-rsi/  
+**12-Character Scaling & 2×6 Spatial Placement Ablation:** https://farazshaikh.github.io/surgical-masked-rsi/ablation_12char.html  
 **Research Paper (PDF, 6 pp.):** https://farazshaikh.github.io/surgical-masked-rsi/rsi_demo/surgical_masked_rsi_paper.pdf  
 **Research Paper (HTML):** https://farazshaikh.github.io/surgical-masked-rsi/rsi_demo/paper.html  
 **1080p Progression Video (MP4):** https://farazshaikh.github.io/surgical-masked-rsi/rsi_demo/rsi_progression.mp4
@@ -18,6 +19,8 @@
 ## Repository Layout
 
 - `index.html` — Editorial research demo page with embedded 1080p progression video, 6 canonical reference portraits, zoomed `Ref | Base | RSI` crop audit, and complete 5-iteration log.
+- `ablation_12char.html` — 12-character scaling & 2×6 spatial placement ablation (`12/12` exact slot placement, `12/12` green identity pass, `Min ID 0.715`, `Mean ID 0.784`, `RSI 79.27`, `0.000` collateral drift across 4 back-row surgical repairs).
+- `rsi_12char/` — 6 new orthogonal portraits (`f7_nadia.png` … `f12_diego.png`), `Iter 0–2` clean/annotated 12-character composites, zoomed before/after surgical crop pairs, and `rsi_12char_history.json`.
 - `rsi_demo/surgical_masked_rsi_paper.pdf` — Publication-grade 6-page research paper.
 - `rsi_demo/paper.html` — Print-CSS academic paper source with embedded vector SVG charts.
 - `rsi_demo/rsi_progression.mp4` — 1920×1080 30fps progression walkthrough (`Image → Embedding Score → Image` per iteration + Before/After split-wipe).
